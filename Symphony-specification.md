@@ -41,11 +41,6 @@ All entities must be documentable using attributes. These attributes must be exp
 
 Note: In Sym, this is not the case. We just get a list of attribute values.
 
-## Equation overrides
-
-Provide finer-grained control over the set of tuples that each entity is defined over. Currently that set of tuples is just cartesian products of sets to produce those tuples that are part of the final domain over which a variable/parameter/equation is defined.
-
-Note: This is a preferred alternative to how we use Python to directly override specific equations defined in the SYM model (e.g. zeroing out some sectors for regions that do not have those sectors (Australian Nuclear Power Generation for example).
 
 ### Units attributes
 
