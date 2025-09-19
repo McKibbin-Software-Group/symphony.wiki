@@ -7,4 +7,7 @@
 * summation across one of the dimensions in a domain, sum(position identifier, what is summed)
 * equality
 
-Equations must include an equality operator (=)
+Equations must include exactly one equality operator (=)
+
+Equations must have exactly one variable on their left-hand side.
+
