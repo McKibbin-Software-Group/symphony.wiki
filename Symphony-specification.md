@@ -18,25 +18,12 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
 
 - [[Classes]]
 
+- [[Sets]]
+
+- [[Set lists]]
 
 
 ### Sets
-
-Sets must only contains members that are members of the same class.
-
-Sets are always ordered. This is not the case for classes.
-
-Sets must not be empty.
-
-Examples:
-
-- Set `region_1` could be defined to contain the single member `r1`.
-
-- Set `all_regions` could be defined to contain members `r1` and `r2` if `r1` and `r2` are both in the `regions` class.
-
-- Set `all_sectors` could be defined to contain members `s1` and `s2` if `s1` and `s2` are both in the `sectors` class.
-
-- Set `stuff` would be an error if it contained members `r1` and `s2` if `r1` is in the `regions` class and `s2` is in the `sectors` class.
 
 ### Set list
 
