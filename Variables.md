@@ -24,12 +24,6 @@ Variables with values defined by model equations are referred to collectively as
 
 When populating variable values from a database the following rules apply:
 
-- Exogenous variables are populated with data for year $t$.
-
-- State variables on the LHS and RHS are populated with data for year $t+1$.
-
-- Lead state variables on the LHS and RHS are populated with data for year $t$.
-
 ```python
         match vector_name:
 
