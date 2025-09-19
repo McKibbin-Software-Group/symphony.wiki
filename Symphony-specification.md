@@ -57,11 +57,3 @@ We need to be able to provide text descriptions of entities. There needs to be a
 
 We need to be able to cross reference between entities in the documentation, perhaps using unique automatically defined IDs of entities and perhaps allowing those IDs to be overridden by manually defined IDs.
 
-## Difference analysis
-
-The symphony processor needs to support semantic difference analysis across two SYM models.
-
-* Which sets are dropped or are new and which ones have the same name but different members or documentation?
-* Which parameters are dropped or are new and which ones have the same name but different documentation or other attributes?
-* Which variables are dropped or are new and which ones have the same name but different documentation or other attributes or domains?
-* While equations are dropped or new and which ones have changed on the RHS in some way?
