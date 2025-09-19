@@ -19,8 +19,8 @@ As a definition, an `entity` is any one of:
 * a `set` is a list of unique of members from a single class. Note that it is an ordered set.
 * a `set list` is list of `sets`. 
 * a `tuple` is a list of `members`.
-* a `cartesian product` is an ordered list of tuples defined by a `set list`. Each tuple in the cartesian product has one member for each set in the set list. The member at position `i` in the tuple is a member of set `i` in the set list that defines the cartesian product. The order of the tuples in the cartesian product is defined by the order of the members in each set in the set list and by the order of the sets in the set list. (TODO: this ordering needs to be explicitly defined)
-* a `domain` is an ordered set tuples from a `cartesian product`.
+* a `cartesian product` is an ordered list of tuples defined by a `set list`. Each tuple in the cartesian product has one member for each set in the set list. The member at position `i` in the tuple is a member of set `i` in the set list that defines the cartesian product. The order of the tuples in the cartesian product is defined by the order of the members in each set in the set list and by the order of the sets in the set list.
+* a `domain` is an ordered subset of tuples in a `cartesian product`.
 * a `parameter` is defined over a domain and has a constant value that is associated with each tuple in that domain.
 * a `variable` is defined over a domain.
 * an `equation` that relates a `variable` on the left-hand side to `variables` and `parameters` on the righthand side.
@@ -82,7 +82,7 @@ Examples:
 
 ### Set list
 
-A set list may be empty.
+A set list must not be empty.
 
 The sets in a set list may be repeated.
 
@@ -90,7 +90,7 @@ A set list has a strict ordering. Two set lists that include the same sets but i
 
 Examples:
 
-- `[]` is a valid empty set list
+- `[]` is an invalid set list because it is empty.
 
 - `[all_regions, all_sectors]` is a valid list of the two sets, all_regions, and all_sectors.
 
@@ -104,20 +104,85 @@ Tuples must not be empty.
 
 Examples:
 
+- `{r1}` is a valid tuple with the `r1` member on its own.
+
 - `{r1,r1}` is a valid tuple with the `r1` member repeated twice.
+
+- `{r1,r2}` is a valid tuple with two members of the `regions` class.
 
 - `{s1,r1}` is a valid tuple with the first member being in the `regions` class and the second member being in the `sectors` class.
 
 - `{}` is empty so it is invalid.
 
+### Cartesian product
+
+A `cartesian product` is a non-empty ordered list of tuples that is defined over a set list such that:
+
+1. every tuple in the cartesian product has exactly one member for each set in the list over which the cartesian product is defined and where the ordering of the members in the tuple matches the ordering of the sets in the set list; 
+2. Every possible tuple that can be formed from the sets in the set list is in the cartesian product; 
+3. The order of the tuples is defined by the order of the sets in the set list and the order of the members in each set so that as you step forward in the sequence of tuples in the cartesian product, the tuples are defined by the following pseudocode:
+
+```text
+define set S1 = (x1_1,x1_2,...)
+define set S2 = (x2_1,x2_2,...)
+...
+define set Sn = (xn_1,xn_2,...)
+for x1 in S1:
+    for x2 in S2:
+        ...
+            for xn in Sn:
+                yield (x1, x2, ..., xn)
+```
+
+Examples:
+
+- Set list `[(r1,r2) , (s1,s2)]` has the following cartesian product defined over it:
+
+```text
+(r1,s1)
+(r1,s2)
+(r2,s1)
+(r2,s2)
+```
+
+- Set list `[(r1,r2) , (r1,r2)]` has the following cartesian product defined over it:
+
+```text
+(r1,r1)
+(r1,r2)
+(r2,r1)
+(r2,r2)
+```
+
 ### Domains
 
+A `domain` is an ordered subset of tuples in a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product.
 
+Examples:
 
+With set list `[(r1,r2) , (s1,s2)]`:
+
+- the following are domains are valid:
+    - `{(r1,s1) (r1,s2) (r2,s1) (r2,s2)}`
+    - `{(r1,s1) (r2,s1)}`
+
+- the following domains are invalid:
+    - `{(r2,s2) (r1,s1)}` - the tuple ordering does not match that in the cartesian product.
+    - `{}` - it is empty.
+    - `{(r2,s2,z2)}` - the tuple includes a third member when the cartesian product is defined over a set list with just 2 sets.
+    - `{(r2,s3)}` - the tuple includes a second member that is not in the second set in the set list.
+    - `{(s2,s1)}` - the first member is not a member of the first set in the set list.
+    - `{(r2,s2) (r2,s2)}` - not every tuple in the domain is unique.
 
 ### Parameters
 
-Constants that are defined over domains.
+`Parameters` are constants that are defined over the tuples in a `domain` such that for each tuple in the domain. The parameter may have a different value for each tuple in the domain.
+
+Examples:
+
+If the parameter `population` is defined over the domain {(r1),(r2)} then it will have two constant values, `population(r1)` and `population(r2)`.
+
+If the parameter `output` is defined over the domain {(r1,s1),(r1,s2), (r2,s1), (r2,s2)} then it will have four constant values, `output(r1,s1)`, `output(r1,s2)`, `output(r2,s1)` and `output(r2,s2)`.
 
 
 ### Variables 
