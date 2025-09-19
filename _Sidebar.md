@@ -1,4 +1,4 @@
-[[Symphony specification]](Home)
+[Symphony specification](Home)
 
 [[Capability requirements]]
 
