@@ -10,4 +10,4 @@ $$
 
 ### RHS rules
 
-- Can be contemporaneous (the value in period $t$) or it can be the expected next period value (value in period $t+1$). In this case the variable occurs on the RHS inside a lead() function.
+- Must be contemporaneous (the value in period $t$). If it is not contemporaneous but is instead used in expectation of the next period value, then convert the variable into an [Expected next-period state variable](Expected next-period state variables).
