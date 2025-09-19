@@ -16,21 +16,12 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
 ## Formal specification and definitions
 
 - [[Entities]]
-
-- [[Members]]
-
-- [[Classes]]
-
-- [[Sets]]
-
-- [[Set lists]]
-
-- [[Tuples]]
-
-- [[Cartesian products]]
-
-- [[Domains]]
-
-- [[Variables]]
-
-- [[Equations]]
+    - [[Members]]
+    - [[Classes]]
+    - [[Sets]]
+    - [[Set lists]]
+    - [[Tuples]]
+    - [[Cartesian products]]
+    - [[Domains]]
+    - [[Variables]]
+    - [[Equations]]
