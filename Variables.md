@@ -8,7 +8,7 @@ The following variable types are defined:
 
 ## Variables with values defined outside of the model
 
-- [[Parameters]]
+- [[Parameters]] - $P$ in all periods 
 - [[Exogenous variables]] - $X_t$ in period $t$
 
 ## Variables with values defined by model equations
