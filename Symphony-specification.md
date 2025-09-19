@@ -28,47 +28,10 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
 
 - [[Domains]]
 
-### Variables
+- [[Variables]]
 
-A `variable` is defined over a domain.
+- [[Equations]]
 
-Variables must have a `units` attribute.
-
-Variables must have a `type` attribute.
-
-
-
-#### Parameters (variables with parameter type)
-
-`Parameters` are a special type of variable with a value that must be constant for each tuple in its domain.
-
-Examples:
-
-If the parameter `population` is defined over the domain {(r1),(r2)} then it will have two constant values, `population(r1)` and `population(r2)`.
-
-If the parameter `output` is defined over the domain {(r1,s1),(r1,s2), (r2,s1), (r2,s2)} then it will have four constant values, `output(r1,s1)`, `output(r1,s2)`, `output(r2,s1)` and `output(r2,s2)`.
-
-#### Types of variables
-
-##### Exogenous variables
-
-##### State variables
-
-##### Costate variables
-
-##### Expected next period state variables
-
-##### Other endogenous variables
-
-### Equations
-
-Equations can be defined using various mathematical operations and functions. Specific operations that can be used include:
-
-* addition/subtraction (+ -)
-* multiplication/division (* /
-* power functions e.g. (^)
-* log and exponential functions (log() and exp())
-* summation across one of the dimensions in a domain, sum(position identifier, what is summed)
 
 ## Attributes
 
