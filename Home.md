@@ -2,6 +2,11 @@ This Wiki is a specification that governs design of the Symphony language and th
 
 Symphony is intended to replace [the Sym language and software](https://github.com/pjwilcoxen/sym).
 
+The equations in the model and how they are used to solve the model is explained in the technical paper:
+
+[Solving G-Cubed without policy optimisation.pdf](https://github.com/user-attachments/files/22419851/Solving.G-Cubed.without.policy.optimisation.pdf)
+
+
 ## Language requirements
 
 The Symphony interpreter must run on Python 3.+
