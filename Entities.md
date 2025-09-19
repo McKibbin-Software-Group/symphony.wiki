@@ -23,3 +23,13 @@ All entities may have the following properties:
 2. A short label.
 3. lengthy documentation.
 
+## Labels
+
+There needs to be an ability to define a short label for each entity that can be used as its name, relevant for report generation etc. 
+
+## Documentation
+
+We need to be able to provide [Markdown](https://en.wikipedia.org/wiki/Markdown) descriptions of all entities. and there needs to be the capacity to include a longer markdown description of entities.
+
+We need to be able to cross reference between entities in the documentation, perhaps using unique automatically defined IDs of entities and perhaps allowing those IDs to be overridden by manually defined IDs.
+
