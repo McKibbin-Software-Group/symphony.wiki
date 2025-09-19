@@ -12,4 +12,4 @@ Definitions
 - [[Cartesian products]]
 - [[Domains]]
 - [[Variables]]
-    [[Parameters]]
+    - [[Parameters]]
