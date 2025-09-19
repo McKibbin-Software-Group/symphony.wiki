@@ -9,7 +9,7 @@
 * constants real numeric values (e.g. `1000.0`) that can be expressed as decimals (maybe also allow scientific notation).
 * equality (`=`)
 
-Equations must include exactly one equality operator (`=`).
+Equations must include exactly one equality operator.
 
 Equations must have exactly one variable on their left-hand side.
 
