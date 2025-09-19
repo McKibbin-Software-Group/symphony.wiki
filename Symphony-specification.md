@@ -10,32 +10,10 @@ The Symphony interpreter must run on Python 3.+
 
 Given a model definition, expressed in Symphony, the interpreter must be able to convert that definition into a Python object model that can be fully interrogated. See the kind of functionality in the SymData object in the Python G-Cubed implementation for a start on this using the Sym interpreter. This needs to be useable to drive things like live documentation and results presentation/generation.
 
-## Entities
+## Formal specification and definitions
 
-As a definition, an `entity` is any one of:
+- [[Entities]]
 
-* a `member` is a unique identifier that follows the syntax of a variable name (starts with a letter etc.)
-* a `class` is a set of members that are unique within and to that class.
-* a `set` is a list of unique of members from a single class. Note that it is an ordered set.
-* a `set list` is list of `sets`. 
-* a `tuple` is a list of `members`.
-* a `cartesian product` is an ordered list of tuples defined by a `set list`. Each tuple in the cartesian product has one member for each set in the set list. The member at position `i` in the tuple is a member of set `i` in the set list that defines the cartesian product. The order of the tuples in the cartesian product is defined by the order of the members in each set in the set list and by the order of the sets in the set list.
-* a `domain` is an ordered subset of tuples in a `cartesian product`.
-* a `variable` is defined over a domain.
-* a `parameter` is defined over a domain and has a constant value that is associated with each tuple in that domain.
-* an `equation` that relates a `variable` on the left-hand side to `variables` and `parameters` on the righthand side.
-
-### Properties of entities
-
-Entities may have properties.
-
-Some properties are only used for entities of a given type.
-
-All entities may have the following properties:
-
-1. A globally unique identifier. No two entities may have the same identifier.
-2. A short label.
-3. lengthy documentation.
 
 ### Members
 
