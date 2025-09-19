@@ -13,15 +13,8 @@ Equations must include exactly one equality operator.
 
 Equations must have exactly one variable on their left-hand side.
 
-## Relationship between variables and equations
+Equations are defined for a variable (the variable with a value that is determined by the equation) and a [domain](Domains]. The [domain] for an equation must be a subset of the domain over which the left-hand side variable is defined.
 
-An equation must be defined for each tuple in the domain over which an endogenous variable is defined.
-
-## Equation overrides
-
-Provide finer-grained control over the set of tuples that each entity is defined over. Currently that set of tuples is just cartesian products of sets to produce those tuples that are part of the final domain over which a variable/parameter/equation is defined.
-
-Note: This is a preferred alternative to how we use Python to directly override specific equations defined in the SYM model (e.g. zeroing out some sectors for regions that do not have those sectors (Australian Nuclear Power Generation for example).
-
+For each tuple in the domain over which an endogenous variable is defined there must be exactly one equation defined for that endogenous variable that includes the tuple in its own domain. This ensures that there is exactly one equation defined for each tuple in the domain of each endogenous variable.
 
 
