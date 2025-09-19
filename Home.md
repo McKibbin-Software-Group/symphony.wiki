@@ -1,1 +1,1 @@
-Welcome to the symphony wiki!
+[[Symphony specification]]
