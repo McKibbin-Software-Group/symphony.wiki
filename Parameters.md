@@ -1,4 +1,4 @@
-`Parameters` are a special type of variable with a value that must be constant for each tuple in its domain.
+`Parameters` are a special type of [variable](Variables) with a value that must be constant for each tuple in its domain.
 
 Examples:
 
