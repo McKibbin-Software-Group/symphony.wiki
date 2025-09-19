@@ -35,12 +35,6 @@ Symphony has a set of [[Capability requirements]].
 - [[Equations]]
 
 
-### Units attributes
-
-- Parameters
-- Variables
-- Unit-accounting in equations
-
 ## Documentation
 
 We need to be able to provide text descriptions of entities. There needs to be a short label for each that can be used as its name, relevant for report generation etc. and there needs to be the capacity to include a longer markdown description of entities.
