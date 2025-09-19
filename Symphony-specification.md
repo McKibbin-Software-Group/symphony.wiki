@@ -35,13 +35,6 @@ Symphony has a set of [[Capability requirements]].
 - [[Equations]]
 
 
-## Attributes
-
-All entities must be documentable using attributes. These attributes must be expressed as key=value pairs. 
-
-Note: In Sym, this is not the case. We just get a list of attribute values.
-
-
 ### Units attributes
 
 - Parameters
