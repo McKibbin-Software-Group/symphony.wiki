@@ -1,6 +1,6 @@
 `Parameters` are a special type of [variable](Variables) with a value, determined outside of the model, that must be constant for each tuple in its domain.
 
-Parameters may be used on the right-hand side of equations.
+Parameters may be used on the right-hand side of equations and is shown in this documentation of those generic functions using the symbol `P`.
 
 Examples:
 
