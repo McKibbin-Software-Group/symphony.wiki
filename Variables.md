@@ -98,3 +98,27 @@ When populating variable values from a database the following rules apply:
             case "_":
                 raise Exception(f"Invalid RHS vector name {vector_name}.")
 ```
+
+
+```python
+            case "x1r" | "x1l":
+                return "x1l"
+            case "yxr":
+                return "x1l"
+            case "j1r" | "j1l":
+                return "j1l"
+            case "yjr":
+                return "j1l"
+            case "zer" | "zel":
+                return "zel"
+            case "exz":
+                return "zel"
+            case "z1r" | "z1l":
+                return "z1l"
+            case "exo":
+                return "exo"
+            case _:  # LHS vector names.
+                raise Exception(
+                    f"Requested varmap variable type for a vector {vector_name} that is not defined by the SYM processor."
+                )
+```
