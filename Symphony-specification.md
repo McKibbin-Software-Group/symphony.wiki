@@ -21,8 +21,8 @@ As a definition, an `entity` is any one of:
 * a `tuple` is a list of `members`.
 * a `cartesian product` is an ordered list of tuples defined by a `set list`. Each tuple in the cartesian product has one member for each set in the set list. The member at position `i` in the tuple is a member of set `i` in the set list that defines the cartesian product. The order of the tuples in the cartesian product is defined by the order of the members in each set in the set list and by the order of the sets in the set list.
 * a `domain` is an ordered subset of tuples in a `cartesian product`.
-* a `parameter` is defined over a domain and has a constant value that is associated with each tuple in that domain.
 * a `variable` is defined over a domain.
+* a `parameter` is defined over a domain and has a constant value that is associated with each tuple in that domain.
 * an `equation` that relates a `variable` on the left-hand side to `variables` and `parameters` on the righthand side.
 
 ### Properties of entities
@@ -134,6 +134,34 @@ for x1 in S1:
                 yield (x1, x2, ..., xn)
 ```
 
+# Cartesian Product and Enumeration Order
+
+## Definition
+
+Let \(S_1, S_2, \dots, S_n\) be ordered finite sequences.  
+Define the **Cartesian product**:
+
+\[
+S_1 \times S_2 \times \dots \times S_n
+= \{ (x_1, x_2, \dots, x_n) \mid x_i \in S_i \}.
+\]
+
+## Enumeration Order
+
+The tuples of the Cartesian product are enumerated in **lexicographic order** with respect to the ordering of the sequences \(S_1, \dots, S_n\), where \(S_1\) is the most significant component and \(S_n\) is the least significant component.
+
+Formally, for two tuples \(a = (a_1, \dots, a_n)\) and \(b = (b_1, \dots, b_n)\):
+
+\[
+a \prec b \;\;\text{iff}\;\;
+\exists k \in \{1,\dots,n\} \;\text{such that}\;
+a_i = b_i \;\forall i < k,\; a_k \prec_{S_k} b_k.
+\]
+
+Where \(\prec_{S_k}\) denotes the ordering relation of \(S_k\).
+
+This ordering is equivalent to **nested iteration** where the rightmost sequence varies fastest:
+
 Examples:
 
 - Set list `[(r1,r2) , (s1,s2)]` has the following cartesian product defined over it:
@@ -174,18 +202,25 @@ With set list `[(r1,r2) , (s1,s2)]`:
     - `{(s2,s1)}` - the first member is not a member of the first set in the set list.
     - `{(r2,s2) (r2,s2)}` - not every tuple in the domain is unique.
 
-### Parameters
+### Variables
 
-`Parameters` are constants that are defined over the tuples in a `domain` such that for each tuple in the domain. The parameter may have a different value for each tuple in the domain.
+A `variable` is defined over a domain.
+
+Variables must have a `units` attribute.
+
+Variables must have a `type` attribute.
+
+
+
+#### Parameters (variables with parameter type)
+
+`Parameters` are a special type of variable with a value that must be constant for each tuple in its domain.
 
 Examples:
 
 If the parameter `population` is defined over the domain {(r1),(r2)} then it will have two constant values, `population(r1)` and `population(r2)`.
 
 If the parameter `output` is defined over the domain {(r1,s1),(r1,s2), (r2,s1), (r2,s2)} then it will have four constant values, `output(r1,s1)`, `output(r1,s2)`, `output(r2,s1)` and `output(r2,s2)`.
-
-
-### Variables 
 
 #### Types of variables
 
@@ -220,6 +255,12 @@ Note: In Sym, this is not the case. We just get a list of attribute values.
 Provide finer-grained control over the set of tuples that each entity is defined over. Currently that set of tuples is just cartesian products of sets to produce those tuples that are part of the final domain over which a variable/parameter/equation is defined.
 
 Note: This is a preferred alternative to how we use Python to directly override specific equations defined in the SYM model (e.g. zeroing out some sectors for regions that do not have those sectors (Australian Nuclear Power Generation for example).
+
+### Units attributes
+
+- Parameters
+- Variables
+- Unit-accounting in equations
 
 ## Documentation
 
