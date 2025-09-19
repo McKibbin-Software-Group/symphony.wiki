@@ -34,10 +34,3 @@ Symphony has a set of [[Capability requirements]].
 
 - [[Equations]]
 
-
-## Documentation
-
-We need to be able to provide text descriptions of entities. There needs to be a short label for each that can be used as its name, relevant for report generation etc. and there needs to be the capacity to include a longer markdown description of entities.
-
-We need to be able to cross reference between entities in the documentation, perhaps using unique automatically defined IDs of entities and perhaps allowing those IDs to be overridden by manually defined IDs.
-
