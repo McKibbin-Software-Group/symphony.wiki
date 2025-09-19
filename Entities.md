@@ -22,3 +22,4 @@ All entities may have the following properties:
 1. A globally unique identifier. No two entities may have the same identifier.
 2. A short label.
 3. lengthy documentation.
+
