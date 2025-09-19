@@ -22,4 +22,79 @@ Variables with values defined by model equations are referred to collectively as
 - [[Expected next-period state variables]] - $R_t$ and $E_t(R_{t+1})$ in period $t$
 - [[Other endogenous variables]] - $Z_t$ in period $t$
 
+When populating variable values from a database the following rules apply:
 
+- Exogenous variables are populated with data for year $t$.
+
+- State variables on the LHS and RHS are populated with data for year $t+1$.
+
+- Lead state variables on the LHS and RHS are populated with data for year $t$.
+
+```python
+        match vector_name:
+
+            case "x1r":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=(year + 1)
+                )
+                vector_value[indices] = data
+                for variable_prefix in gcubed.CONSTANTS.STATE_LEAD_VARIABLES:
+                    (
+                        sequence,
+                        data,
+                    ) = self.get_data_and_varmap_indices_for_matching_variables(
+                        variable_prefix=variable_prefix,
+                        vector_name=vector_name,
+                        year=year,
+                    )
+                    vector_value[sequence] = data
+
+            case "yxr":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=year
+                )
+                vector_value[indices] = data
+                for variable_prefix in gcubed.CONSTANTS.STATE_LEAD_VARIABLES:
+                    (
+                        sequence,
+                        data,
+                    ) = self.get_data_and_varmap_indices_for_matching_variables(
+                        variable_prefix=variable_prefix,
+                        vector_name=vector_name,
+                        year=(year - 1),
+                    )
+                    vector_value[sequence] = data
+
+            case "j1r":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=(year + 1)
+                )
+                vector_value[indices] = data
+
+            case "yjr":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=year
+                )
+                vector_value[indices] = data
+
+            case "zer":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=year
+                )
+                vector_value[indices] = data
+
+            case "exz":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=(year + 1)
+                )
+                vector_value[indices] = data
+
+            case "z1r":
+                (data, indices) = self.get_data_and_varmap_indices(
+                    vector_name=vector_name, year=year
+                )
+                vector_value[indices] = data
+
+            case "_":
+                raise Exception(f"Invalid RHS vector name {vector_name}.")
+```
