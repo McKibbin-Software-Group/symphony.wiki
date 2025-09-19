@@ -20,26 +20,22 @@ As a definition, an `entity` is any one of:
 * a `set list` is list of `sets`. 
 * a `tuple` is a list of `members`.
 * a `cartesian product` is an ordered list of tuples defined by a `set list`. Each tuple in the cartesian product has one member for each set in the set list. The member at position `i` in the tuple is a member of set `i` in the set list that defines the cartesian product. The order of the tuples in the cartesian product is defined by the order of the members in each set in the set list and by the order of the sets in the set list. (TODO: this ordering needs to be explicitly defined)
-* a `domain` is a set tuples from a `cartesian product`.
+* a `domain` is an ordered set tuples from a `cartesian product`.
 * a `parameter` is defined over a domain and has a constant value that is associated with each tuple in that domain.
 * a `variable` is defined over a domain.
 * an `equation` that relates a `variable` on the left-hand side to `variables` and `parameters` on the righthand side.
 
 ### Properties of entities
 
-Entities have properties. Some of these are required and some are optional.
+Entities may have properties.
 
 Some properties are only used for entities of a given type.
 
-All entities must have the following properties:
-
-1. A globally identifier. No two entities may have the same identifier.
-2. A short label.
-
 All entities may have the following properties:
 
+1. A globally unique identifier. No two entities may have the same identifier.
+2. A short label.
 3. lengthy documentation.
-
 
 ### Members
 
@@ -56,7 +52,9 @@ Set `sectors` has ordered members (`s1`,`s2`).
 
 ### Classes
 
-A class is a set of members that identify things of the same type.
+A `class` is a set of members that identify things of the same type.
+
+All `members` must be included in exactly one `class`.
 
 Examples:
 
@@ -64,9 +62,58 @@ Examples:
 
 - If the regions and sectors classes are defined as `regions = (r1,r2)` and `sectors = (s1,s2)`, then it is not valid to have class `things = (s1,r2) because all members of a class must not be members of any other classes.
 
+### Sets
 
+Sets must only contains members that are members of the same class.
+
+Sets are always ordered. This is not the case for classes.
+
+Sets must not be empty.
+
+Examples:
+
+- Set `region_1` could be defined to contain the single member `r1`.
+
+- Set `all_regions` could be defined to contain members `r1` and `r2` if `r1` and `r2` are both in the `regions` class.
+
+- Set `all_sectors` could be defined to contain members `s1` and `s2` if `s1` and `s2` are both in the `sectors` class.
+
+- Set `stuff` would be an error if it contained members `r1` and `s2` if `r1` is in the `regions` class and `s2` is in the `sectors` class.
+
+### Set list
+
+A set list may be empty.
+
+The sets in a set list may be repeated.
+
+A set list has a strict ordering. Two set lists that include the same sets but in a different order are different set lists.
+
+Examples:
+
+- `[]` is a valid empty set list
+
+- `[all_regions, all_sectors]` is a valid list of the two sets, all_regions, and all_sectors.
+
+- `[all_regions, region_1]` is a valid list of the two sets, `all_regions`, and `region_1`.
+
+### Tuples
+
+Tuples are lists of members. The members may be repeated. The members may be from different classes.
+
+Tuples must not be empty.
+
+Examples:
+
+- `{r1,r1}` is a valid tuple with the `r1` member repeated twice.
+
+- `{s1,r1}` is a valid tuple with the first member being in the `regions` class and the second member being in the `sectors` class.
+
+- `{}` is empty so it is invalid.
 
 ### Domains
+
+
+
 
 ### Parameters
 
