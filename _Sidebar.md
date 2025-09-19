@@ -18,3 +18,4 @@ Definitions
     - [[Costate variables]]
     - [[Expected next-period state variables]]
     - [[Other endogenous variables]]
+- [[Equations]]
