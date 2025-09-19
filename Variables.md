@@ -17,3 +17,5 @@ The following variable types are defined:
 - [[Costate variables]] - $J_t$ in period $t$
 - [[Expected next-period state variables]] - $R_t$ and $E_t(R_{t+1})$ in period $t$
 - [[Other endogenous variables]] - $Z_t$ in period $t$
+
+The type of a variable restricts how it can be used in the left-hand and right-hand sides of equations. **These restrictions need to be precisely articulated**.
