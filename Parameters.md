@@ -1,5 +1,7 @@
 `Parameters` are a special type of [variable](Variables) with a value, determined outside of the model, that must be constant for each tuple in its domain.
 
+Parameters may be used on the right-hand side of equations.
+
 Examples:
 
 If the parameter `population` is defined over the domain `{(r1),(r2)}` then it will have two constant values, `population(r1)` and `population(r2)`.
