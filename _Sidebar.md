@@ -13,3 +13,8 @@ Definitions
 - [[Domains]]
 - [[Variables]]
     - [[Parameters]]
+    - [[Exogenous variables]]
+    - [[State variables]]
+    - [[Costate variables]]
+    - [[Expected next-period state variables]]
+    - [[Other endogenous variables]]
