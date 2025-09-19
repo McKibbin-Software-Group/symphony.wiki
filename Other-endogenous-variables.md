@@ -12,4 +12,4 @@ They are the relatively simple endogenous variables, entering both sides of equa
 
 ### RHS rules
 
-- Must be contemporaneous (the value in period $t$). If it is not contemporaneous but is instead used in expectation of the next period value, then convert the variable into an [Expected next-period state variable](Expected next-period state variables).
+- Must be contemporaneous (the value in period $t$). If it is not contemporaneous but is instead used in expectation of the next period value, then convert the variable into [[Expected next-period state variables]].
