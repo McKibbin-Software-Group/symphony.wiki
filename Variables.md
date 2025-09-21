@@ -22,6 +22,16 @@ Variables with values defined by model equations are referred to collectively as
 - [[Expected next-period state variables]] - $R_t$ and $E_t(R_{t+1})$ in period $t$
 - [[Other endogenous variables]] - $Z_t$ in period $t$
 
+## Variable summary table
+
+| ---       |  --- |  ---       |  ---         |  ---         |
+| Type      | SYM  | LHS vector | RHS vector 1 | RHS vector 2 |
+|:---       | :--- | :---       | :---         | :---         |
+| Parameter | par  |            |              |              |
+| ---       |  --- |  ---       |  ---         |  ---         |
+
+
+
 When populating variable values from a database the following rules apply:
 
 ```python
