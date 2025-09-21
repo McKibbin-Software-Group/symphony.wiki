@@ -4,7 +4,7 @@ $$
 S_{t+1} = \Phi_S (S_{t+1}, E_t(J_{t+1}), R_t, Z_t, E_t(R_{t+1}), S_t, J_t, X_t, P)
 $$
 
-`Lead state variables` are a sub-type of state variables. They need to be identified as such.
+`Lagged state variables` are a sub-type of state variables. They need to be identified as such.
 
 ## State variables
 
@@ -16,7 +16,7 @@ $$
 
 - Must be contemporaneous (the value in period t)
 
-## Lead state variables (typically only used for exchange rates and nominal interest rates)
+## Lagged state variables (typically only used for exchange rates and nominal interest rates)
 
 ### LHS rules
 
