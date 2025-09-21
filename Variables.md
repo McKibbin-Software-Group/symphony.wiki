@@ -116,3 +116,19 @@ When populating variable values from a database the following rules apply:
                     f"Requested varmap variable type for a vector {vector_name} that is not defined by the SYM processor."
                 )
 ```
+
+The variable types recognised by the SYM software and their mappings to vectors in the G-Cubed software are set out in the following code snippet.
+
+```C
+   {
+   { "end",   0, Z1L,   0,   0, Z1R,   0 },
+   { "ets",   0, ZEL,   0,   0, ZER, EXZ },
+   { "exo",   0,   0,   0,   0, EXO,   0 },
+   { "cos",   0,   0, J1L,   0, YJR,   0 },
+   { "sta",   0,   0, X1L,   0, YXR,   0 },
+   { "stl",   0, X1L,   0, YXR, X1R,   0 },
+   { "par",   0,   0,   0,   0, PAR,   0 },
+// { "ttp",   0, ZEL,   0, YXR, ZER, EXZ },
+   {     0,   0,   0,   0,   0,   0,   0 }
+   };
+```
