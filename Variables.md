@@ -123,12 +123,10 @@ The variable types recognised by the SYM software and their mappings to vectors 
    {
    { "end",   0, Z1L,   0,   0, Z1R,   0 },
    { "ets",   0, ZEL,   0,   0, ZER, EXZ },
-   { "exo",   0,   0,   0,   0, EXO,   0 },
    { "cos",   0,   0, J1L,   0, YJR,   0 },
    { "sta",   0,   0, X1L,   0, YXR,   0 },
    { "stl",   0, X1L,   0, YXR, X1R,   0 },
+   { "exo",   0,   0,   0,   0, EXO,   0 },
    { "par",   0,   0,   0,   0, PAR,   0 },
-// { "ttp",   0, ZEL,   0, YXR, ZER, EXZ },
-   {     0,   0,   0,   0,   0,   0,   0 }
    };
 ```
