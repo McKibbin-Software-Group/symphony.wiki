@@ -19,13 +19,13 @@ Examples:
 
 SYM allows for the following set operations to define new sets using previously defined sets or collections of set members.
 
-```C
-    SET name (elements)              ['description'] ;\n\
-    SET name = prevset               ['description'] ;\n\
-    SET name = prevset(elements)     ['description'] ;\n\
-    SET name = prevset + (elements)  ['description'] ;\n\
-    SET name = prevset - (elements)  ['description'] ;\n\
-    SET name = prevset + otherset    ['description'] ;\n\
-    SET name = prevset - otherset    ['description'] ;\n\
-    SET name = UNION(setlist)        ['description'] ;\n\
+```text
+    SET name (elements)              ['description'] 
+    SET name = prevset               ['description'] 
+    SET name = prevset(elements)     ['description'] 
+    SET name = prevset + (elements)  ['description'] 
+    SET name = prevset - (elements)  ['description'] 
+    SET name = prevset + otherset    ['description']
+    SET name = prevset - otherset    ['description']
+    SET name = UNION(setlist)        ['description']
 ```
