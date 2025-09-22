@@ -29,7 +29,7 @@ Variables with values defined by model equations are referred to collectively as
 | Parameter    | par  |                          |                        |                       |
 | Exogenous    | exo  |                          | `exo` = $X_t$          |                       |
 | State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         |
-| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_{t}$        | `yxr` = $S_{t-1}$     |
+| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_{t}$        | `yxr` = $S_{t-1}$ (never used though)    |
 | Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         |
 | Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       |
 | E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$|
