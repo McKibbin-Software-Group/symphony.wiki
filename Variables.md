@@ -24,12 +24,12 @@ Variables with values defined by model equations are referred to collectively as
 
 ## Variable summary table
 
-| Type         | SYM  | LHS vector               | RHS vector 1           | RHS vector 2          |
-|:---          | :--- | :---                     | :---                   | :---                  |
-| Parameter    | par  |                          |                        |                       |
-| Exogenous    | exo  |                          | `exo` = $X_t$          |                       |
-| State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         |
-| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_{t}$        | `yxr` = $S_{t-1}$ (never used though)    |
-| Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         |
-| Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       |
-| E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$|
+| Type         | SYM  | LHS vector               | RHS vector 1           | RHS vector 2          | Identifier |
+|:---          | :--- | :---                     | :---                   | :---                  | :--- |
+| Parameter    | par  |                          |                        |                       | Declaration |
+| Exogenous    | exo  |                          | `exo` = $X_t$          |                       | No equation |
+| State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         | `lead()` on LHS |
+| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_{t}$        | `yxr` = $S_{t-1}$ (never used though)    | |
+| Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         | Like state but declaration required due to expectatation on LHS. |
+| Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | No lead() on LHS or RHS |
+| E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead()` on RHS |
