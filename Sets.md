@@ -29,3 +29,4 @@ SYM allows for the following set operations to define new sets using previously 
     SET name = prevset - otherset    ['description']
     SET name = UNION(setlist)        ['description']
 ```
+SYM complains if I define a set to contain exactly the same members as some other set, unless I use the SET name = prevset syntax, e.g. for regions and dest and origin sets.
