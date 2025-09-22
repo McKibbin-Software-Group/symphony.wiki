@@ -2,7 +2,7 @@ A set list is a list of [[Sets]].
 
 A set list must not be empty.
 
-The sets in a set list may be repeated.
+The sets in a set list must have different names but they may have some or all of their members in common.
 
 A set list has a strict ordering. Two set lists that include the same sets but in a different order are different set lists.
 
