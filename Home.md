@@ -25,3 +25,7 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
     - [[Domains]]
     - [[Variables]]
     - [[Equations]]
+
+## Symphony output
+
+After processing a model expressed in Symphony, we must have a complete representation of each equation in the model. The representation needs to relate each variable to its definition and to its tuple 
