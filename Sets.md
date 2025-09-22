@@ -22,7 +22,7 @@ SYM allows for the following set operations to define new sets using previously 
 ```text
     SET name (elements)              ['description'] 
     SET name = prevset               ['description'] 
-    SET name = prevset(elements)     ['description'] 
+    SET name = prevset(elements)     ['description'] // Used to define a subset of prevset that is the specified list of elements.
     SET name = prevset + (elements)  ['description'] 
     SET name = prevset - (elements)  ['description'] 
     SET name = prevset + otherset    ['description']
