@@ -2,7 +2,7 @@
 
 * addition/subtraction (`+ -`)
 * multiplication/division (`* /`)
-* power functions e.g. (`^`)
+* exponentiation function e.g. (`^` or `**`)
 * log and exponential functions (`log()` and `exp()`)
 * time shift `lead()` function (note that the `lag()` function is not used in G-Cubed models but perhaps it should be).
 * It might be useful to include an E() `expectations at time t` function for use on the LHS and RHS of equations as an alternative to declaring variable type for costate variables. This would also make the economics clearer.
