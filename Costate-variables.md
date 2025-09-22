@@ -5,7 +5,7 @@ In the SYM language, their type indicator is `cos`.
 Each costate variable is associated with equations of the form:
 
 $$
-E_t(J_{t+1}) = \Phi_J (S_{t+1}, E_t(J_{t+1}), R_t, Z_t, E_t(R_{t+1}), S_t, J_t, X_t, P)
+E_t(J_{t+1}) = \Phi_J (E_t(J_{t+1}), R_t, Z_t, E_t(R_{t+1}), S_t, J_t, X_t, P)
 $$
 
 ### Rules for identification
