@@ -6,7 +6,7 @@
 * log and exponential functions (`log()` and `exp()`)
 * time shift `lead()` function (note that the `lag()` function is not used in G-Cubed models but perhaps it should be).
 * It might be useful to include an E() `expectations at time t` function for use on the LHS and RHS of equations as an alternative to declaring variable type for costate variables. This would also make the economics clearer.
-* summation across one of the dimensions in a domain, sum(position identifier, what is summed)
+* summation across the used members of a set in a set list associated with a domain, sum(set identifier, what is being summed)
 * constants real numeric values (e.g. `1000.0`) that can be expressed as decimals (maybe also allow scientific notation).
 * equality (`=`)
 
