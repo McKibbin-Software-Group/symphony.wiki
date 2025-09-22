@@ -4,7 +4,7 @@
 * multiplication/division (`* /`)
 * power functions e.g. (`^`)
 * log and exponential functions (`log()` and `exp()`)
-* time shift `lead()` and `lag()` functions.
+* time shift `lead()` function (note that the `lag()` function is not used in G-Cubed models but perhaps it should be).
 * summation across one of the dimensions in a domain, sum(position identifier, what is summed)
 * constants real numeric values (e.g. `1000.0`) that can be expressed as decimals (maybe also allow scientific notation).
 * equality (`=`)
