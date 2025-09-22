@@ -14,7 +14,7 @@ Equations must include exactly one equality operator.
 
 Equations must have exactly one variable on their left-hand side.
 
-Equations are defined for a variable (the variable with a value that is determined by the equation) and a [domain](Domains]. The [domain] for an equation must be a subset of the domain over which the left-hand side variable is defined.
+Equations are defined for a variable (the variable with a value that is determined by the equation) and a [domain](Domains). The domain for an equation must be a subset of the domain over which the left-hand side variable is defined.
 
 For each tuple in the domain over which an endogenous variable is defined there must be exactly one equation defined for that endogenous variable that includes the tuple in its own domain. This ensures that there is exactly one equation defined for each tuple in the domain of each endogenous variable.
 
