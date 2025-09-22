@@ -6,6 +6,8 @@ The equations in the model and how they are used to solve the model is explained
 
 [Solving G-Cubed without policy optimisation.pdf](https://github.com/user-attachments/files/22419851/Solving.G-Cubed.without.policy.optimisation.pdf)
 
+[[The SYM parser]] is also documented in some detail.
+
 
 ## Language requirements
 
