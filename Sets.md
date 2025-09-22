@@ -14,3 +14,18 @@ Examples:
 - Set `all_sectors` could be defined to contain members `s1` and `s2` if `s1` and `s2` are both in the `sectors` class.
 
 - Set `stuff` would be an error if it contained members `r1` and `s2` if `r1` is in the `regions` class and `s2` is in the `sectors` class.
+
+## SYM set operations
+
+SYM allows for the following set operations to define new sets using previously defined sets or collections of set members.
+
+```C
+    SET name (elements)              ['description'] ;\n\
+    SET name = prevset               ['description'] ;\n\
+    SET name = prevset(elements)     ['description'] ;\n\
+    SET name = prevset + (elements)  ['description'] ;\n\
+    SET name = prevset - (elements)  ['description'] ;\n\
+    SET name = prevset + otherset    ['description'] ;\n\
+    SET name = prevset - otherset    ['description'] ;\n\
+    SET name = UNION(setlist)        ['description'] ;\n\
+```
