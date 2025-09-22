@@ -24,7 +24,7 @@ Variables with values defined by model equations are referred to collectively as
 
 ## Variable summary table
 
-| Type         | SYM  | LHS vector               | RHS vector 1           | RHS vector 2          | Identifier |
+| Type         | SYM  | LHS vector               | RHS vector 1           | RHS vector 2          | How to identify/validate |
 |:---          | :--- | :---                     | :---                   | :---                  | :--- |
 | Parameter    | par  |                          |                        |                       | Declaration |
 | Exogenous    | exo  |                          | `exo` = $X_t$          |                       | No equation |
