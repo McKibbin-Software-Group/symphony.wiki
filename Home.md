@@ -19,7 +19,7 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
 
 - [[Entities]]
     - [[Members]]
-    - [[Classes]]
+    - [[Categories]]
     - [[Dimension]]
     - [[Dimensions]]
     - [[Tuples]]
