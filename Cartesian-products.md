@@ -1,3 +1,5 @@
+A cartesian product is defined by a [[Dimensions]].
+
 A `cartesian product` is a non-empty ordered list of tuples that is defined over a set list such that:
 
 1. every tuple in the cartesian product has exactly one member for each set in the list over which the cartesian product is defined and where the ordering of the members in the tuple matches the ordering of the sets in the set list; 
