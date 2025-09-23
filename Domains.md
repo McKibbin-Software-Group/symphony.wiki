@@ -1,5 +1,9 @@
 
-A `domain` is an ordered subset of tuples in a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product.
+A `domain` is an ordered subset of tuples in a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can be restricted when used with variables or parameters. 
+
+For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by dest regions from orig regions, we might restrict the domain to exclude tuples where the dest region and the orig region are the same. 
+
+Likewise, we might restrict a domain to exclude all tuples where the good is "nuclear" if the exporting region does not have a nuclear industry.
 
 Examples:
 
