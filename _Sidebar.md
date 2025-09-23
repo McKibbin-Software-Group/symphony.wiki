@@ -5,7 +5,7 @@
 Definitions
 - [[Entities]]
 - [[Members]]
-- [[Classes]]
+- [[Categories]]
 - [[Dimension]]
 - [[Dimensions]]
 - [[Tuples]]
