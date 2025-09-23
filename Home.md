@@ -22,6 +22,7 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
     - [[Categories]]
     - [[Dimension]]
     - [[Dimensions]]
+    - [[Domains]]
     - [[Tuples]]
     - [[Cartesian products]]
     - [[Domains]]
