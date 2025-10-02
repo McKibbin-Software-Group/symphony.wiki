@@ -8,6 +8,7 @@ The equations in the model and how they are used to solve the model is explained
 
 [[The SYM parser]] is also documented in some detail.
 
+**[Project tracking issue](https://github.com/McKibbin-Software-Group/symphony/issues/1)**
 
 ## Language requirements
 
