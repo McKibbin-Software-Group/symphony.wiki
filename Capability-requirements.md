@@ -10,3 +10,7 @@ The symphony processor needs to support semantic difference analysis across two 
 ## Units accounting
 
 ## Equation evaluation
+
+## subset usage on RHS in equations
+
+See, for example, out sigma_e(std_sectors) on RHS of equations for EN and PRE in 20 sector models.
