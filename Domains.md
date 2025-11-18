@@ -29,3 +29,11 @@ With dimensions `[]`:
 
 This domain is typically used for global [[Variables]] and [[Parameters]].
 
+## Domain derivation via subtraction
+
+Domains can be defined by reference to other domains.
+
+All domains involved in such a derivation must have identically structured tuples as their content.
+
+Domains derivation is via subtraction. If `A` and `B` are two domains, then defining domain `C=A-B` implies that C is all of the tuples in `A` that are not in `B`. The tuples in `C` are in the same order as they are in `A`.
+
