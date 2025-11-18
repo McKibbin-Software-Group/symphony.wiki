@@ -1,6 +1,6 @@
 Dimensions are represented as a list of [[Dimension]]s.
 
-Dimensions must not be empty.
+Dimensions may be empty (typically for global variables and parameters).
 
 Each [[Dimension]] in a [[Dimensions]] must have a different name but they may have some or all of their members in common.
 
