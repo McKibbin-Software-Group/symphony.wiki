@@ -1,7 +1,18 @@
 
 A `domain` is an ordered subset of tuples.
 
+All domains must have a unique name.
+
+A domain may be empty.
+
 Domains can be defined in various ways.
+
+## Defining an empty domain
+
+An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
+
+The following domain is empty:
+    - `{}`
 
 ## Domain definitions using [[Cartesian Products]]
 
@@ -10,8 +21,6 @@ The most typical way to define a domain is as a `cartesian product` where the or
 For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by dest regions from orig regions, we might restrict the domain to exclude tuples where the dest region and the orig region are the same. 
 
 Likewise, we might restrict a domain to exclude all tuples where the good is "nuclear" if the exporting region does not have a nuclear industry.
-
-Domains may be empty.
 
 Examples:
 
@@ -27,11 +36,6 @@ With dimensions `[(r1,r2) , (s1,s2)]`:
     - `{(r2,s3)}` - the tuple includes a second member that is not in the second set in the set list.
     - `{(s2,s1)}` - the first member is not a member of the first set in the set list.
     - `{(r2,s2) (r2,s2)}` - not every tuple in the domain is unique.
-
-With dimensions `[]`:
-
-- the following domain is the only valid one:
-    - `{}` - it is empty.
 
 This domain is typically used for global [[Variables]] and [[Parameters]].
 
