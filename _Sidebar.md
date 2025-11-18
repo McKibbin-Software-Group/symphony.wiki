@@ -2,7 +2,8 @@
 
 [[Capability requirements]]
 
-Definitions
+### Formal definitions
+
 - [[Entities]]
 - [[Members]]
 - [[Categories]]
