@@ -1,7 +1,7 @@
 
-A dimension must only contains members that are members of the same class.
+A dimension must only contains members that are members of the same category.
 
-The members in a dimension are always ordered. This is not the case for classes.
+The members in a dimension are always ordered. This is not the case for category.
 
 A dimension must not be empty.
 
