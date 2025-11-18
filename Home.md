@@ -10,6 +10,10 @@ The equations in a G-Cubed model, and how they are used to generate projections 
 
 ## Implementation requirements
 
+G-Cubed models are typically defined in terms of equations for a number of countries and in terms of a number of economic agents and sectors in each of those countries. These sets of countries and agents and sectors etc, are combined in different ways to define all of the variables in a G-Cubed model. The Symphony language supports definition of these sets and how they are combined and related to the variables, parameters and equations. It also provides fine control over how the variable, parameter and equation definitions can be restricted, for example, to avoid defining equations for imports from a country to itself or to avoid defining equations for a sector that simply does not exist in a specific country.
+
+## Implementation requirements
+
 The Symphony interpreter must run on Python 3.+
 
 Given a model definition, expressed in Symphony, the interpreter must be able to convert that definition into a Python object model that can be fully interrogated. See the kind of functionality in the SymData object in the Python G-Cubed implementation for a start on this using the Sym interpreter. This needs to be useable to drive things like live documentation and results presentation/generation.
