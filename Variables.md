@@ -2,7 +2,7 @@
 
 A `variable` is defined over a domain. There is a scalar variable defined for each tuple in that domain. 
 
-Variables defined over the empty domain imply a single **global** scalar variable. These **global variables** are typically used as aggregates of a variable defined over some non-empty domain.
+Variables defined over the empty domain imply a single **global** scalar variable. These **global variables** are typically used as aggregates of a variable defined over some non-empty domain. Variables defined over the empty domain omit the domain from their declaration.
 
 The scalar variables are ordered, with the same order as the tuples in the domain.
 
