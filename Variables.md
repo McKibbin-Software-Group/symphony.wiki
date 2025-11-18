@@ -1,4 +1,8 @@
+## Variable domains
+
 A `variable` is defined over a domain. There is a scalar variable defined for each tuple in that domain.
+
+The scalar variables are ordered, with the same order as the tuples in the domain.
 
 Variables must have a `units` property to support units accounting in equations.
 
@@ -33,3 +37,4 @@ Variables with values defined by model equations are referred to collectively as
 | Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         | Like state but declaration required due to expectatation on LHS. |
 | Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | No lead() on LHS or RHS |
 | E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead()` on RHS |
+
