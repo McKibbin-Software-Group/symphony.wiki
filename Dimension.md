@@ -1,7 +1,7 @@
 
 A dimension must only contains members that are members of the same category.
 
-The members in a dimension are always ordered.
+The members in a dimension are always ordered in the same order as the members in the associated category.
 
 A dimension must not be empty.
 
@@ -15,19 +15,17 @@ Examples:
 
 - Dimension `stuff` would be an error if it contained members `r1` and `s2` if `r1` is in the `regions` class and `s2` is in the `sectors` class.
 
-## SYM set operations 
+## Definition dimensions in terms of other dimensions 
 
-Note that a dimension in Symphony is approximately equivalent to a set in SYM.
-
-SYM allows for the following set operations to define new sets using previously defined sets or collections of set members.
+Dimensions can be defined in the following ways:
 
 ```text
-    SET name (elements)              ['description'] 
-    SET name = prevset               ['description'] 
-    SET name = prevset(elements)     ['description'] // Used to define a subset of prevset that is the specified list of elements.
-    SET name = prevset + (elements)  ['description'] 
-    SET name = prevset - (elements)  ['description'] 
-    SET name = prevset + otherset    ['description']
-    SET name = prevset - otherset    ['description']
-    SET name = UNION(setlist)        ['description']
+    DIMENSION name (members)
+    DIMENSION name other_dimension 
+    DIMENSION name = other_dimension + (members)
+    DIMENSION name = other_dimension - (elements)
+    DIMENSION name = other_dimension + another_dimension
+    DIMENSION name = other_dimension - another_dimension
 ```
+
+Note that a category is also a dimension and can be used in these dimension definitions.
