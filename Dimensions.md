@@ -8,7 +8,7 @@ The order of [[Dimension]]s in a [[Dimensions]] is strict. Two [[Dimensions]] th
 
 Examples:
 
-- `[]` is an valid empty [[Dimensions]].
+- `[]` is a valid empty [[Dimensions]].
 
 - `[all_regions, all_sectors]` is a valid [[Dimensions]] of all_regions, and all_sectors.
 
