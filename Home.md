@@ -8,7 +8,7 @@ The equations in a G-Cubed model, and how they are used to generate projections 
 
 **[Project tracking issue](https://github.com/McKibbin-Software-Group/symphony/issues/1)**
 
-## Language capability nuances
+## Language purpose
 
 G-Cubed models are typically defined in terms of equations for a number of countries and in terms of a number of economic agents and sectors in each of those countries. These sets of countries and agents and sectors etc, are combined in different ways to define all of the variables in a G-Cubed model. The Symphony language supports definition of these sets and how they are combined and related to the variables, parameters and equations. 
 
