@@ -32,3 +32,4 @@ For example:
 
 - `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product for the dimensions that includes the "Countries" category followed by the "Industries" category. 
 
+A maximal domain defines the ordering of tuples in other domains. Specifically, tuples in any domain must have the same ordering as they have in their maximal domain.
