@@ -12,11 +12,6 @@ For example:
 
 - `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. Thus the first position in the tuple is associated with the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the second position in the tuple is associated with the "Industries" category.
 
-All tuples define a "maximal domain" in terms of the categories that are associated with each of their members.
-
-That 
-
-
 Examples:
 
 - `{r1}` is a valid tuple with the `r1` member on its own.
@@ -28,3 +23,12 @@ Examples:
 - `{s1,r1}` is a valid tuple with the first member being in the `regions` class and the second member being in the `sectors` class.
 
 - `{}` is empty so it is invalid.
+
+## Maximal [[Domains]]
+
+All tuples define a "maximal domain". The maximal domain associated with a tuple is the domain defined as the [[Cartesian Product]] of the [[Dimensions]] that are the categories associated with each position in the tuple, in the same ordering as the tuple itself.
+
+For example:
+
+- `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product for the dimensions that includes the "Countries" category followed by the "Industries" category. 
+
