@@ -10,7 +10,11 @@ The equations in a G-Cubed model, and how they are used to generate projections 
 
 ## Language purpose
 
-G-Cubed models are typically defined in terms of equations for a number of countries and in terms of a number of economic agents and sectors in each of those countries. These sets of countries and agents and sectors etc, are combined in different ways to define all of the variables in a G-Cubed model. The Symphony language supports definition of these sets and how they are combined and related to the variables, parameters and equations. 
+G-Cubed models are typically defined in terms of equations for a number of countries and in terms of a number of economic agents and sectors in each of those countries. These sets of countries and agents and sectors etc, are combined in different ways to define all of the variables in a G-Cubed model. The Symphony language supports definition of these sets and how they are combined and related to the variables, parameters and equations.
+
+Like Sym, Symphony makes extensive use of sets etc to ensure that model definitions are simple, intuitive and easy to maintain. Like Sym and quoting from the Sym Github page:, Symphony is:
+
+> a set-driven matrix language for expressing large-scale general equilibrium models in algebraic form. It is designed to be nearly as concise as standard matrix notation. However, it also imposes rigorous conformability rules on all expressions, allowing it to catch a broad range of potential errors that could otherwise arise in matrix-driven languages. As a result, subscripts are unnecessary in many expressions, improving the clarity of a model's code and facilitating documentation and maintenance.
 
 Setting Symphony apart from Sym, it also provides fine control over how the variable, parameter and equation definitions can be restricted, for example, to avoid defining equations for imports from a country to itself or to avoid defining equations for a sector that simply does not exist in a specific country.
 
