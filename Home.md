@@ -10,7 +10,7 @@ The equations in the model and how they are used to solve the model is explained
 
 **[Project tracking issue](https://github.com/McKibbin-Software-Group/symphony/issues/1)**
 
-## Language requirements
+## Implementation requirements
 
 The Symphony interpreter must run on Python 3.+
 
@@ -18,4 +18,6 @@ Given a model definition, expressed in Symphony, the interpreter must be able to
 
 ## Symphony output
 
-After processing a model expressed in Symphony, we must have a complete representation of each equation in the model. The representation needs to relate each variable to its definition and to its tuple 
+After processing a model expressed in Symphony, we must have a complete representation of each equation in the model sufficient to be able to execute those equations as part of solving a G-Cubed model. This representation does not need to be serialised in text (CSV or Python scripts) as happens with `SYM`.
+
+We must know what variables and parameters are in the model and the type of each variable in the model. We must have a Python executable representation of each equation. We must have sufficient information to be able to generate and label projections produced by a G-Cubed model. We must have sufficient information to document the model in detail.
