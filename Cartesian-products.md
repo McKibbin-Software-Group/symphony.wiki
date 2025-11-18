@@ -3,8 +3,8 @@ A cartesian product is defined by a [[Dimensions]].
 A `cartesian product` is an ordered list of tuples that is defined over a [[Dimensions]] such that:
 
 1. every tuple in the cartesian product has exactly one member for each [[Dimension]] in the list over which the cartesian product is defined and where the ordering of the members in the tuple matches the ordering of the sets in the set list; 
-2. Every possible tuple that can be formed from the [[Dimension]]s in the[[Dimensions]] is in the cartesian product; 
-3. The order of the tuples is defined by the order of the [[Dimension]]s in the[[Dimensions]] and the order of the members in each [[Dimension]] so that as you step forward in the sequence of tuples in the cartesian product, the tuples are defined by the following pseudocode:
+2. Every possible tuple that can be formed from the [[Dimension]]s in the [[Dimensions]] is in the cartesian product; 
+3. The order of the tuples is defined by the order of the [[Dimension]]s in the [[Dimensions]] and the order of the members in each [[Dimension]] so that as you step forward in the sequence of tuples in the cartesian product, the tuples are defined by the following pseudocode:
 
 ```text
 define set S1 = (x1_1,x1_2,...)
