@@ -20,12 +20,12 @@ Examples:
 Dimensions can be defined in the following ways:
 
 ```text
-    DIMENSION name (members)
-    DIMENSION name other_dimension 
-    DIMENSION name = other_dimension + (members)
-    DIMENSION name = other_dimension - (elements)
-    DIMENSION name = other_dimension + another_dimension
-    DIMENSION name = other_dimension - another_dimension
+    DIMENSION this_dimension = (members)
+    DIMENSION this_dimension = other_dimension 
+    DIMENSION this_dimension = other_dimension + (members)
+    DIMENSION this_dimension = other_dimension - (elements)
+    DIMENSION this_dimension = other_dimension + another_dimension
+    DIMENSION this_dimension = other_dimension - another_dimension
 ```
 
 Note that a category is also a dimension and can be used in these dimension definitions.
