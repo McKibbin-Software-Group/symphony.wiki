@@ -1,8 +1,6 @@
 
 A `domain` is an ordered subset of tuples.
 
-All domains must have a unique name.
-
 A domain may be empty.
 
 Domains can be defined in various ways.
@@ -39,11 +37,27 @@ With dimensions `[(r1,r2) , (s1,s2)]`:
 
 This domain is typically used for global [[Variables]] and [[Parameters]].
 
+## Domain definition using constraints within dimensions
+
+
+
 ## Domain definition using subtraction
 
-Domains can be defined by reference to other domains.
+Domains can be defined by using subtraction of one domain from another.
 
-All domains involved in such a derivation must have identically structured tuples as their content.
+Both domains involved in a subtraction must contain identically structured [[Tuples]].
 
-Domains derivation is via subtraction. If `A` and `B` are two domains, then defining domain `C=A-B` implies that C is all of the tuples in `A` that are not in `B`. The tuples in `C` are in the same order as they are in `A`.
+Domain derivation is via subtraction. If `A` and `B` are two domains, then defining domain `C=A-B` implies that C is all of the tuples in `A` that are not in `B`. 
+
+The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
+
+## Domain definition using addition
+
+Domains can be defined by using addition of one domain to another.
+
+Both domains involved in an addition must contain identically structured [[Tuples]].
+
+Domain derivation is via union. If `A` and `B` are two domains, then defining domain `C=A+B` implies that C is all of the tuples in `A` and all of the tuples in `B`. 
+
+The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
 
