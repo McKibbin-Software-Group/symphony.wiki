@@ -24,7 +24,7 @@ Examples:
 
 - `{}` is empty so it is invalid.
 
-## All tuples have Maximal [[Domains]]
+## The maximal domain of a tuple
 
 All tuples define a "maximal domain". The maximal domain associated with a tuple is the domain defined as the [[Cartesian Product]] of the [[Dimensions]] that are the categories associated with each position in the tuple, in the same ordering as the tuple itself.
 
