@@ -61,5 +61,3 @@ Examples:
 (r2,r1)
 (r2,r2)
 ```
-
-An empty [[Dimensions]] defines an empty Cartesian product.
