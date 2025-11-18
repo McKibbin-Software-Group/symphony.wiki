@@ -29,4 +29,3 @@ With dimensions `[]`:
 
 This domain is typically used for global [[Variables]] and [[Parameters]].
 
-
