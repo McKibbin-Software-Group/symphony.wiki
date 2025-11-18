@@ -27,6 +27,6 @@ With dimensions `[]`:
 - the following domain is the only valid one:
     - `{}` - it is empty.
 
-This domain is typically used for global [[Variables]] and[[Parameters]].
+This domain is typically used for global [[Variables]] and [[Parameters]].
 
 
