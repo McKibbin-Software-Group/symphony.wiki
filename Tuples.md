@@ -1,4 +1,4 @@
-Tuples are lists of members. The members may be repeated. The members may be from different classes.
+Tuples are lists of members. The members may be repeated. The members may be from different categories.
 
 Tuples must not be empty.
 
