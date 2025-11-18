@@ -3,7 +3,7 @@ A `domain` is an ordered subset of tuples.
 
 Domains can be defined in various ways.
 
-Domain definitions using [[Cartesian Products]]
+## Domain definitions using [[Cartesian Products]]
 
 The most typical way to define a domain is as a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can be restricted when used with variables or parameters.
 
@@ -35,7 +35,7 @@ With dimensions `[]`:
 
 This domain is typically used for global [[Variables]] and [[Parameters]].
 
-## Domain derivation via subtraction
+## Domain definition using subtraction
 
 Domains can be defined by reference to other domains.
 
