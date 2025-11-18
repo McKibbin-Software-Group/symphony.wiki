@@ -1,3 +1,7 @@
+## Equation definition over domains
+
+## Domain definition
+
 ## Difference analysis
 
 The symphony processor needs to support semantic difference analysis across two models.
