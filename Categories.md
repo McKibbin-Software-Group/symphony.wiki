@@ -1,8 +1,10 @@
-A `category` is a set of [[Members]] that identify things of the same type.
+A `category` is an ordered set of [[Members]] that identify things of the same type.
 
 A category must not be empty.
 
 All [[Members]] must be included in exactly one `category`.
+
+A category is also a [[Dimension]].
 
 Examples:
 
