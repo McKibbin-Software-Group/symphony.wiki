@@ -1,4 +1,6 @@
-A `category` is a set of members that identify things of the same type.
+A `category` is a set of [[Members]] that identify things of the same type.
+
+A category must not be empty.
 
 All `members` must be included in exactly one `category`.
 
