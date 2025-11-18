@@ -7,7 +7,7 @@ Likewise, we might restrict a domain to exclude all tuples where the good is "nu
 
 Examples:
 
-With set list `[(r1,r2) , (s1,s2)]`:
+With dimensions `[(r1,r2) , (s1,s2)]`:
 
 - the following domains are valid:
     - `{(r1,s1) (r1,s2) (r2,s1) (r2,s2)}`
@@ -20,3 +20,9 @@ With set list `[(r1,r2) , (s1,s2)]`:
     - `{(r2,s3)}` - the tuple includes a second member that is not in the second set in the set list.
     - `{(s2,s1)}` - the first member is not a member of the first set in the set list.
     - `{(r2,s2) (r2,s2)}` - not every tuple in the domain is unique.
+
+With dimensions `[]`:
+
+    - `{}` - is the only valid domain and it is empty.
+
+
