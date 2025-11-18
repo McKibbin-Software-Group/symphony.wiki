@@ -9,7 +9,7 @@ Examples:
 
 With set list `[(r1,r2) , (s1,s2)]`:
 
-- the following are domains are valid:
+- the following domains are valid:
     - `{(r1,s1) (r1,s2) (r2,s1) (r2,s2)}`
     - `{(r1,s1) (r2,s1)}`
 
