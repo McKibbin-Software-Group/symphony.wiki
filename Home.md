@@ -16,19 +16,6 @@ The Symphony interpreter must run on Python 3.+
 
 Given a model definition, expressed in Symphony, the interpreter must be able to convert that definition into a Python object model that can be fully interrogated. See the kind of functionality in the SymData object in the Python G-Cubed implementation for a start on this using the Sym interpreter. This needs to be useable to drive things like live documentation and results presentation/generation.
 
-## Formal specification and definitions
-
-- [[Entities]]
-    - [[Members]]
-    - [[Categories]]
-    - [[Dimension]]
-    - [[Dimensions]]
-    - [[Tuples]]
-    - [[Cartesian products]]
-    - [[Domains]]
-    - [[Variables]]
-    - [[Equations]]
-
 ## Symphony output
 
 After processing a model expressed in Symphony, we must have a complete representation of each equation in the model. The representation needs to relate each variable to its definition and to its tuple 
