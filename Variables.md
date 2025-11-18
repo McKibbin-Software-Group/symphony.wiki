@@ -1,4 +1,4 @@
-A `variable` is defined over a domain.
+A `variable` is defined over a domain. There is a scalar variable defined for each tuple in that domain.
 
 Variables must have a `units` property to support units accounting in equations.
 
