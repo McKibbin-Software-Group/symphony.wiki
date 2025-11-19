@@ -1,4 +1,4 @@
-Here’s a concrete “data-structure centric” walkthrough of the whole pipeline from `model.sym` through Lark, `ToAST`, symbol tables, and finally “values for each declared entity”, using your current `ToAST.py` as the reference. 
+What follows is a concrete “data-structure centric” walkthrough of the whole pipeline from `model.sym` through Lark, an Abstract Syntax Tree, symbol tables, and finally “values for each declared entity”. 
 
 I’ll break it into stages; for each one I’ll say:
 
@@ -15,7 +15,7 @@ I’ll break it into stages; for each one I’ll say:
 
 * `grammar.lark` – your Lark grammar (terminal and rule definitions)
 * `model.sym` – the declarations file using that grammar (members, categories, dimensions, etc.)
-* `ToAST.py` – wiring (AST dataclasses, transformer, CLI)
+* `ToAST.py` – script wiring (AST dataclasses, transformer, CLI)
 
 **No in-memory structures yet**; you just have three files.
 
