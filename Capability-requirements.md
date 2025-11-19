@@ -17,6 +17,8 @@ The Symphony processor must provide good support for traceability conformability
 
 The Symphony processor must provide detailed information about how the model fits together, connecting variables, parameters and equations with domains and linking those domains to dimensions, categories and members.
 
+The Symphony processor must provide warnings about “unused parameters”, “undefined variables” and other elements of the model definition that are redundant.
+
 ## subset usage on RHS in equations
 
 See, for example, out sigma_e(std_sectors) on RHS of equations for EN and PRE in 20 sector models.
