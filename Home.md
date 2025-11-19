@@ -22,6 +22,8 @@ Like Sym, Symphony makes extensive use of sets etc to ensure that model definiti
 
 Setting Symphony apart from Sym, it also provides fine control over how the variable, parameter and equation definitions can be restricted, for example, to avoid defining equations for imports from a country to itself or to avoid defining equations for a sector that simply does not exist in a specific country.
 
+Like Sym, Symphony must support modular structures for model declarations, enabling them to be split across different files and combined using `include` statements.
+
 ## Implementation requirements
 
 The Symphony interpreter must run on Python 3.+
