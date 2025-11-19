@@ -17,15 +17,20 @@ Examples:
 
 ## Definition dimensions in terms of other dimensions 
 
-Dimensions can be defined in the following ways:
+Examples of dimension declarations include
 
 ```text
-    DIMENSION this_dimension = (members)
-    DIMENSION this_dimension = other_dimension 
-    DIMENSION this_dimension = other_dimension + (members)
-    DIMENSION this_dimension = other_dimension - (elements)
-    DIMENSION this_dimension = other_dimension + another_dimension
-    DIMENSION this_dimension = other_dimension - another_dimension
+    dimension this_dimension = [member list]
+    dimension this_dimension = other_dimension
+
+    dimension this_dimension = other_dimension + [member list]
+    dimension this_dimension = other_dimension - [member list]
+
+    dimension this_dimension = [member list] + other_dimension
+    dimension this_dimension = [member list] - other_dimension
+
+    dimension this_dimension = other_dimension + another_dimension
+    dimension this_dimension = other_dimension - another_dimension
 ```
 
 Note that a category is also a dimension and can be used in these dimension definitions.
