@@ -1,10 +1,6 @@
-## Equation definition over domains
-
-## Domain definition
-
 ## Difference analysis
 
-The symphony processor needs to support semantic difference analysis across two models.
+The Symphony processor needs to support semantic difference analysis across two models.
 
 * Which sets are dropped or are new and which ones have the same name but different members or documentation?
 * Which parameters are dropped or are new and which ones have the same name but different documentation or other attributes?
@@ -13,7 +9,13 @@ The symphony processor needs to support semantic difference analysis across two 
 
 ## Units accounting
 
-## Equation evaluation
+The Symphony processor needs to be able to detect situations where the units for the variable on the RHS do not match the units implied by the LHS of the equation.
+
+## validation
+
+The Symphony processor must provide good support for traceability conformability problems.
+
+The Symphony processor must provide detailed information about how the model fits together, connecting variables, parameters and equations with domains and linking those domains to dimensions, categories and members.
 
 ## subset usage on RHS in equations
 
