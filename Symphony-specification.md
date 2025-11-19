@@ -18,11 +18,11 @@ Symphony has a set of [[Capability requirements]].
 
 - [[Members]]
 
-- [[Classes]]
+- [[Categories]]
 
-- [[Sets]]
+- [[Dimension]]
 
-- [[Set lists]]
+- [[Dimensions]]
 
 - [[Tuples]]
 
