@@ -1,4 +1,4 @@
-This Wiki is a specification that governs design of the Symphony language and the associated interpreter.
+This Wiki is a specification for the Symphony language and the associated interpreter.
 
 Symphony is intended to replace [the Sym language and software](https://github.com/pjwilcoxen/sym).
 
