@@ -26,6 +26,5 @@ Like Sym, Symphony must support modular structures for model declarations, enabl
 
 ## Implementation requirements
 
-The Symphony interpreter must run on Python 3.+
+The Symphony interpreter must run natively on Python 3.+
 
-Given a model definition, expressed in Symphony, the interpreter must be able to convert that definition into a Python object model that can be fully interrogated. See the kind of functionality in the SymData object in the Python G-Cubed implementation for a start on this using the Sym interpreter. This needs to be useable to drive things like live documentation and results presentation/generation.
