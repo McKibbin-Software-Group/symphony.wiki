@@ -37,9 +37,9 @@ That’s almost exactly a compiler pipeline.
 
 ### Pass 1: parse → generate the raw Abstract Syntax Tree (AST) (no semantic checks)
 
-Lark’s transformer:
+Pythons `Lark` transformer:
 
-* Should just turn the model expressed in Symphony syntax into AST nodes:
+* Should just turn the model expressed in Symphony syntax into AST nodes -- e.g.:
 
   * `DimensionDecl(name, expr_ast, pos=...)`
   * `DomainDecl(name, expr_ast, pos=...)`
@@ -55,33 +55,32 @@ This guarantees that the *syntax* layer is independent of the symbol-resolution 
 
 ### Pass 2: collect all declarations into symbol tables
 
-Single walk over the AST, building the following symbol tables:
+Do a single walk over the AST, building the following symbol tables:
 
-  * `members: set[str]`
-  * `categories: dict[str, CategoryDecl]`
-  * `dimensions: dict[str, DimensionDecl]` (including categories)
+  * `member: set[str]`
+  * `category: dict[str, CategoryDecl]`
+  * `dimension: dict[str, DimensionDecl]` (including categories)
+  * `dimensions`: dict[str, DimensionsDecl ]
   * `domains: dict[str, DomainDecl]`
   * `parameters: dict[str, ParameterDecl]`
   * `variables: dict[str, VariableDecl]`
   * `equations: dict[str, EquationDecl]`
 
-At this stage you can catch:
+At this stage check for:
 
 * duplicate names,
-* illegal reuse of a name as a different kind.
+* illegal reuse of a name as a different kind of entity.
 
-Crucially: **no dependence on order**; everything is “seen” once this pass finishes.
+Crucially there is **no dependence on order**; everything is “seen” once this pass finishes.
 
 ### Pass 3: resolve and evaluate dependency graphs per layer
 
-Now you do the thing we discussed for dimensions, but extended:
-
 #### 3a. Resolve categories against members
 
-* Check all members referenced in each category exist.
-* Ensure each member belongs to at most one category (if that’s your rule).
+* Check all members referenced in a category exist.
+* Ensure that all members are in exactly one category.
 
-No graph needed: categories only depend on members, not on other categories.
+There is no graph needed for this stage: categories only depend on members, not on other categories.
 
 #### 3b. Resolve dimensions via a dependency graph
 
