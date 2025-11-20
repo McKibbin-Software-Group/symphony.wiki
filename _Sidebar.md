@@ -2,6 +2,8 @@
 
 [[Capability requirements]]
 
+[[Architecture]]
+
 ### Formal definitions
 
 - [[Entities]]
