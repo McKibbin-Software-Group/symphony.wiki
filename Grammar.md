@@ -1,4 +1,4 @@
-The following is an incomplete Lark Grammar for Symphony.
+The following is an incomplete Lark Grammar for Symphony. The most significant gaps relate to **domain expressions** and **equations**.
 
 ```python
 // ---------- Lexer ----------
