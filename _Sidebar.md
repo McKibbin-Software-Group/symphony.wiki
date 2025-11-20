@@ -2,6 +2,8 @@
 
 [[Capability requirements]]
 
+[[Outputs]]
+
 [[Architecture]]
 
 [[Grammar]]
