@@ -8,7 +8,7 @@ The scalar variables are ordered, with the same order as the tuples in the domai
 
 Variables must have a `units` property to support units accounting in equations.
 
-Variables must have a `type` property.
+Variables must have a `type` that is inferable from the use of the variable in the equations of the model. It should not need to be an explicit part of the variable declaration. Validation must flag variables that are used in ways that do not fit with the allowed variable types.
 
 The type of a variable restricts how it can be used in the left-hand and right-hand sides of equations. **These restrictions need to be precisely articulated**.
 
