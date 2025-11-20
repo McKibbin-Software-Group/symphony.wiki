@@ -4,6 +4,8 @@
 
 [[Architecture]]
 
+[[Grammar]]
+
 ### Formal definitions
 
 - [[Entities]]
