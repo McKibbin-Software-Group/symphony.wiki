@@ -9,7 +9,12 @@ Like Sym, Symphony must support modular structures for model declarations, enabl
 
 ## Multi-pass, order-independent design with explicit dependency resolution
 
-Use a  **multi-pass, order-independent design with explicit dependency resolution** to ensure scaleable handling of all the dependencies between entities that are declared using Symphony.
+Use a  **multi-pass, order-independent design with explicit dependency resolution** to ensure scaleable handling of all the dependencies between entities that are declared using Symphony. It:
+
+* removes arbitrary constraints on the declarations used by the modeller,
+* supports much better error messages,
+* cleanly separates parsing (Lark) from semantic resolution, and
+* and generalises as new language features are introduced.
 
 ---
 
@@ -38,24 +43,15 @@ Think in terms of *semantic strata*:
    * `variable` declarations
    * `equation` declarations
 
-Note that you *never* “evaluate” equations in the compiler, you just:
-
-     * ensure referenced symbols exist,
-     * have compatible domains,
-     * and record the Abstract Syntax Tree for the solver.
-
-That’s almost exactly a compiler pipeline.
-
 ### Pass 1: parse → generate the raw Abstract Syntax Tree (AST) (no semantic checks)
 
-Pythons `Lark` transformer:
+Python's `Lark` transformer turns the model expressed in Symphony syntax into AST nodes e.g.:
 
-* Should just turn the model expressed in Symphony syntax into AST nodes -- e.g.:
-
-  * `DimensionDecl(name, expr_ast, pos=...)`
-  * `DomainDecl(name, expr_ast, pos=...)`
-  * `VariableDecl(name, domain_name, ...)`
-  * `EquationDecl(name, lhs_ast, rhs_ast, ...)`
+  * `DimensionDeclaration(name, expr_ast, pos=...)`
+  * `DomainDeclaration(name, expr_ast, pos=...)`
+  * `VariableDeclaration(name, domain_name, ...)`
+  * `EquationDeclaration(name, lhs_ast, rhs_ast, ...)`
+  * etc.
 
 Note the absence of validation:
 
@@ -68,19 +64,21 @@ This guarantees that the *syntax* layer is independent of the symbol-resolution 
 
 Do a single walk over the AST, building the following symbol tables:
 
-  * `member: set[str]`
-  * `category: dict[str, CategoryDecl]`
-  * `dimension: dict[str, DimensionDecl]` (including categories)
-  * `dimensions`: dict[str, DimensionsDecl ]
-  * `domains: dict[str, DomainDecl]`
-  * `parameters: dict[str, ParameterDecl]`
-  * `variables: dict[str, VariableDecl]`
-  * `equations: dict[str, EquationDecl]`
+  * `member: Set[str]`
+  * `category: Dict[str, CategoryDeclaration]`
+  * `dimension: Dict[str, DimensionDeclaration]` (including categories)
+  * `dimensions`: Dict[str, DimensionsDeclaration]
+  * `domains: Dict[str, DomainDeclaration]`
+  * `parameters: Dict[str, ParameterDeclaration]`
+  * `variables: Dict[str, VariableDeclaration]`
+  * `equations: Dict[str, EquationDeclaration]`
 
 At this stage check for:
 
 * duplicate names,
 * illegal reuse of a name as a different kind of entity.
+
+Ensure that all declaration objects include file and line position details about where the declarations occur in the Symphony model declaration.
 
 Crucially there is **no dependence on order**; everything is “seen” once this pass finishes.
 
@@ -88,108 +86,98 @@ Crucially there is **no dependence on order**; everything is “seen” once thi
 
 #### 3a. Resolve categories against members
 
-* Check all members referenced in a category exist.
-* Ensure that all members are in exactly one category.
+  * Check that all members in a category exist.
+  * Ensure that all members are in exactly one category.
 
 There is no graph needed for this stage: categories only depend on members, not on other categories.
 
-#### 3b. Resolve dimensions via a dependency graph
+#### 3b. Resolve dimensions via a `dimension dependency graph`
 
-* Each `DimensionDecl` has an expression `DimExpr`.
-* From the AST of the expression, extract the **set of dimension names** it refers to.
-* Build a graph: node = dimension name, edges from `A → B` if dimension A uses dimension B.
+* Each `DimensionDeclaration` has an expression `DimensionExpression`.
+* From the AST of the expression, extract the **set of dimension names** it refers to and the members that are referred to directly.
+* Build a graph with nodes being the dimension or member names and edges from `A → B` if dimension A has a dimension expression that references dimension or member B.
 * Topologically sort; detect cycles; evaluate in that order.
 
-This gives you a mapping:
+This gives a mapping from dimensions to their members:
 
 ```python
-dimension_members: dict[str, list[str]]
+dimension_members: Dict[str, List[str]]
 ```
 
-No ordering constraint in the source file; the order comes from the graph.
+Note that there is no ordering constraint in the source files; the required processing order is embodied in the dependency graph.
 
-#### 3c. Resolve domains via another dependency graph
+#### 3c. Resolve domains via a `domain dependency graph`
 
 Domains are structurally the same problem as dimensions:
 
-* Each `DomainDecl` has a `DomainExpr` that may refer to:
+* Each `DomainDeclaration` has a `DomainExpression` that may refer to:
 
-  * dimensions,
-  * other domains.
+  * `Dimensions` (lists of one or more dimensions),
+  * other `Domains`.
 
-You can treat this as a **separate graph layer**:
+* while building the dependencies for each domain expression, you record:
 
-* while building the dependency set for each domain expression, you record:
-
-  * dimension dependencies (must already be resolved),
+  * dimension dependencies (each dimension must already be resolved via the dimensions dependency graph),
   * domain dependencies (need graph).
 
 Then:
 
 * check that all referenced dimensions exist (using `dimension_members` from 3b),
-* build a graph over domain names,
-* topologically sort and evaluate each domain expression into a concrete domain object
-  (e.g. a set / tuple of index tuples, or whatever representation you want).
+* build a graph over domains,
+* topologically sort and evaluate each domain expression into a concrete domain object (e.g. a list of tuples).
 
-Result:
+This gives a mapping from domains to their tuples:
 
 ```python
-resolved_domains: dict[str, DomainObject]
+resolved_domains: Dict[str, DomainObject]
 ```
 
-Again: no order constraint in the Symphony file; it’s purely determined by the dependency graph.
+Again, there is no order constraint in the Symphony file; it’s purely determined by the dependency graphs.
 
 #### 3d. Resolve parameters and variables against domains
 
-* For each `ParameterDecl` / `VariableDecl`:
+* For each `ParameterDeclaration` / `VariableDeclaration`:
 
-  * check that its declared domain names exist in `resolved_domains`,
+  * check that its declared domain name exist in `resolved_domains`,
   * attach the resolved `DomainObject` to the symbol, so later passes can use it.
 
 These do **not** need a graph unless you add more complex mutual dependencies (e.g. default values depending on other parameters). Right now, “name must exist” suffices.
 
 #### 3e. Resolve equations
 
-* For each `EquationDecl`:
+* For each `EquationDeclaration`:
 
   * walk the equation AST,
   * ensure all referenced parameter/variable names exist,
-  * check domain compatibility if your language enforces that here.
+  * check domain compatibility.
+  * check unit compatibility for the LHS and RHS of the equations
 
 Again, we don’t evaluate equations, we just *bind* names.
 
----
+## Design rationale
 
-## Why this is strictly “better” than order-dependent resolution
+### 1. The architecture matches the required semantics that are:
 
-### 1. It matches the semantics you want
-
-Your planned language semantics are inherently:
-
-* **order independent** (the meaning of a model shouldn’t change because you shuffled declarations),
-* **graph structured** (dimensions ← dimensions; domains ← domains; variables/equations ← domains).
+  * **order independent** (the meaning of a model shouldn’t change because you shuffled declarations),
+  * **graph structured** (dimensions ← dimensions; domains ← domains; variables/equations ← domains).
 
 A single-pass “declare before use” design is putting an arbitrary *linear* constraint (file order) on a problem that is naturally a *graph*. That:
 
-* makes the language more annoying to use,
-* hides real errors (like cycles) behind confusing “must be declared earlier” messages.
+  * makes the language more annoying to use,
+  * hides real errors (like cycles) behind confusing “must be declared earlier” messages.
 
 The graph-based, multi-pass resolver:
 
-* mirrors the true semantics,
-* lets you give precise errors:
+  * mirrors the true semantics,
+  * lets you give precise errors:
 
-  * “cyclic dependency between domains A, B, C”
-  * “domain D references undefined dimension X”
-  * “variable v’s domain U uses unknown domain T”.
+    * “cyclic dependency between domains A, B, C”
+    * “domain D references undefined dimension X”
+    * “variable v’s domain U uses unknown domain T”.
 
-### 2. It scales as you add new kinds
+### 2. The architecture scales as you add new features
 
-You explicitly said:
-
-> Domains that depend on dimensions and domains; variables, parameters and equations that depend on domains.
-
-With the layered, multi-pass design you just:
+With a layered, multi-pass design just:
 
 * add a new node type,
 * define how to extract its dependencies,
@@ -203,12 +191,12 @@ With the layered, multi-pass design you just:
 
 You *don’t* touch the Lark grammar or transformer logic beyond adding the new syntactic form.
 
-### 3. It keeps Lark “small” in your architecture
+### 3. The architecture keeps Lark "small"
 
-Staying with Lark is fine, but you want to avoid:
+Using Lark is fine, but avoid having:
 
-* semantic rules hiding inside transformer callbacks,
-* Lark-specific data types leaking into your model layer.
+  * semantic rules hiding inside transformer callbacks,
+  * Lark-specific data types leaking into your model layer.
 
 With the proposed design:
 
@@ -217,38 +205,6 @@ With the proposed design:
 * `symphony_model.py` (or a new `symphony_resolver.py`) = **semantic front-end**
   (all symbol tables and dependency graphs live here).
 
-That separation is the main thing that makes compilers maintainable.
+a separation is achieved that makes the model processor maintainable.
 
----
 
-## One caveat: when cycles are *semantic*, not errors
-
-There is one subtle point to keep in mind:
-
-* For **dimensions/domains**, cycles are almost always an error, so the graph/topo approach is perfect.
-* For **equations**, cycles are normally allowed and expected (you solve them simultaneously), so you **don’t** want to treat those as dependency cycles that must be broken in the compiler.
-
-So:
-
-* use the graph/topo logic for “computed declarations” whose right-hand side is intended to be evaluated *by the compiler* (dimensions, domains, maybe constant parameters),
-* but for equations, keep it to name binding and domain checking only.
-
----
-
-## Bottom line
-
-Given:
-
-* dimensions that can depend on other dimensions,
-* domains that can depend on dimensions and other domains,
-* objects that depend on domains,
-* and equations tying it all together,
-
-the multi-pass, graph-based design isn’t just a nice refactor; it’s **the right abstraction**.
-
-It:
-
-* removes arbitrary ordering constraints on the modeller,
-* gives you much better error messages,
-* cleanly separates parsing (Lark) from semantic resolution,
-* and generalises as you add more language features.
