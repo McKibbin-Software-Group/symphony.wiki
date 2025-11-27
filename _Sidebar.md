@@ -8,6 +8,8 @@
 
 [[Grammar]]
 
+[[Use cases]]
+
 ### Formal definitions
 
 - [[Entities]]
