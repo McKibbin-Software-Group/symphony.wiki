@@ -15,6 +15,8 @@ Dimension expressions allow for two operations:
 * union (represented by the `+` operator)
 * exclusion (represented by the `-` operator)
 
+The following example dimensions assume the existence of the declarations in the [Category examples](Categories).
+
 ```symphony
 
 ```
