@@ -1,3 +1,18 @@
+
+## Lists of [[Dimensions]]
+
+A list of dimensions *MUST NOT* be empty.
+
+Each dimension in a list of dimensions must have a different name but they may have some or all of their members in common.
+
+The order of the dimensions in a list of dimensions is strict. Two Dimensions that include the same [[Dimension]]s, but in a different order, are not equivalent.
+
+Examples:
+
+- `[all_regions, all_sectors]` is a valid Dimensions of consisting of a [[Dimension]] called `all_regions` followed by a [[Dimension]] called  `all_sectors`.
+
+- `[all_regions, region_1]` is a valid Dimensions consisting of a [[Dimension]] called `all_regions` followed by a [[Dimension]] called  `region_1`.
+
 A cartesian product is defined by a [[Dimensions]].
 
 A `cartesian product` is an ordered list of tuples that is defined over a [[Dimensions]] such that:
