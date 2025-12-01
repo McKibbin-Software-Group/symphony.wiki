@@ -22,3 +22,12 @@ category regions: "All regions"
     ROW
 ]
 ```
+
+The following additional categories are illegal, given the existence of the previous example category declarations:
+
+```symphony
+
+category empty: "Category with no members" []
+
+category multiple_memberships: "Members are also in other categories, regions and colours" [red, USA]
+```
