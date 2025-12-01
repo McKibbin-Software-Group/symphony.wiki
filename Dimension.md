@@ -1,9 +1,23 @@
 
 All [[Members]] in a dimension *MUST* be in the same [Category](Categories).
 
-The members in a dimension are always ordered in the same order as the members in the associated category.
+The members in a dimension are strictly ordered. Their ordering is, by definition, the same as the ordering of the members in their category.
 
-A dimension must not be empty.
+A dimension *MUST NOT* be empty.
+
+Dimensions *MAY* be declared using:
+
+* lists of members
+* `dimension expressions` involving implicit dimensions (represented by lists of members) and references to other dimensions.
+
+Dimension expressions allow for two operations:
+
+* union (represented by the `+` operator)
+* exclusion (represented by the `-` operator)
+
+```symphony
+
+```
 
 Examples:
 
