@@ -19,7 +19,7 @@ member USA: "USA"
 member AUS: "Australia"
 member ROW: "Rest of World"
 
-category regions: "All regions in the model" [
+category regions: "All regions" [
     USA,
     AUS,
     ROW
