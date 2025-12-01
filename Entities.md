@@ -24,7 +24,5 @@ The short label is intended to be used as its name, relevant for report generati
 
 Documentation is expressed as [Markdown](https://en.wikipedia.org/wiki/Markdown) and is intended to provide a comprehensive description of the entity.
 
-Documentation content may include references to entity identifiers. These should support cross-linking between related entities.
-
-We need to be able to cross reference between entities in the documentation, perhaps using unique automatically defined IDs of entities and perhaps allowing those IDs to be overridden by manually defined IDs.
+Documentation content *MAY* include references to entity identifiers. These should support cross-linking between related entities. These references are expressed as `[Text to be linked](ENTITY_REFERENCE)`.
 
