@@ -1,4 +1,6 @@
-The following is a [Lark](https://lark-parser.readthedocs.io/en/stable/grammar.html) grammar for Symphony.
+The following is an incomplete [Lark](https://lark-parser.readthedocs.io/en/stable/grammar.html) grammar for Symphony. 
+
+**What remains to be done is to determine how to represent variables in equations in a way that is unambiguous in terms of how summations and products are handled and how iterative equation generation over the domain of the dependent variable uses the tuple for the dependent variable to determine the tuples for the independent variables.**
 
 It is parsed using Lark's [`LALR(1)`](https://lark-parser.readthedocs.io/en/latest/parsers.html) algorithm. The `LALR(1)` parser is a fast efficient contextual parser that can parse most programming languages (For example: Python and Java). `LALR(1)` stands for:
 
