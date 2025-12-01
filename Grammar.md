@@ -1,8 +1,6 @@
-The following is a [Lark](https://lark-parser.readthedocs.io/en/stable/grammar.html) [`LALR(1)`](https://lark-parser.readthedocs.io/en/latest/parsers.html) grammar for Symphony.
+The following is a [Lark](https://lark-parser.readthedocs.io/en/stable/grammar.html) grammar for Symphony.
 
-The LALR(1) parser is a fast efficient contextual parser that can parse most programming languages (For example: Python and Java).
-
-LALR(1) stands for:
+It is parsed using Lark's [`LALR(1)`](https://lark-parser.readthedocs.io/en/latest/parsers.html) algorithm. The `LALR(1)` parser is a fast efficient contextual parser that can parse most programming languages (For example: Python and Java). `LALR(1)` stands for:
 
 * Left-to-right parsing order
 * Rightmost derivation, bottom-up
