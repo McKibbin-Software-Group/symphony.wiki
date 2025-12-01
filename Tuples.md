@@ -1,3 +1,5 @@
+Tuples are used to infer scalar parameters and variables from [parameter](Parameters) and [variable](Variables) declarations and in the context of [equation](Equations) declarations.
+
 A `tuple` is a list of [members](Members). 
 
 Each member in a tuple has a position. That position is, by definition, associated with the [category](Categories) that the member is in.
