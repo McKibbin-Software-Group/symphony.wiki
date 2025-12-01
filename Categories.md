@@ -1,12 +1,31 @@
-A `category` is an ordered set of [[Members]] that identify things of the same type.
+A `category` is an ordered set of [[members]] that identify things of the same type.
 
-A category must not be empty.
+A category *MUST NOT* be empty.
 
-All [[Members]] must be included in exactly one `category`.
+All [[members]] *MUST* be included in exactly one `category`.
 
-A category is also a [[Dimension]].
+A category is type of [[Dimension]].
 
 Examples:
+
+```symphony
+member red: "Red colour"
+member green: "Green colour"
+member blue: "Blue colour"
+
+category colours: "All colours" [red, green, blue] """All the available colours"""
+
+member USA: "USA"
+member AUS: "Australia"
+member ROW: "Rest of World"
+
+category regions: "All regions in the model" [
+    USA,
+    AUS,
+    ROW
+]
+```
+
 
 - `r1` identifies region 1 and `r2` identifies region 2. Both identify regions so we can define a category, `regions`, that includes `r1` and `r2`.
 
