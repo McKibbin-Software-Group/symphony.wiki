@@ -1,5 +1,5 @@
 
-A dimension must only contains members that are members of the same category.
+All [[Members]] in a dimension *MUST* be in the same [Category](Categories).
 
 The members in a dimension are always ordered in the same order as the members in the associated category.
 
