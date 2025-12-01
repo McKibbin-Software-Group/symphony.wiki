@@ -9,15 +9,11 @@ A category is special type of [[Dimension]] and *MAY* be referenced in any place
 The following examples assume the existence of the declarations in [the Members examples](Members).
 
 ```symphony
-member red: "Red colour"
-member green: "Green colour"
-member blue: "Blue colour"
-
-category colours: "All colours" [red, green, blue] """All the available colours"""
-
-member USA: "USA"
-member AUS: "Australia"
-member ROW: "Rest of World"
+category colours: "All colours" 
+    [red, green, blue] 
+"""
+All the available colours
+"""
 
 category regions: "All regions" [
     USA,
