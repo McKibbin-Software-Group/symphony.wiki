@@ -1,9 +1,6 @@
 The following is an incomplete Lark Grammar for Symphony. The most significant gaps relate to **domain expressions** and **equations**.
 
 ```python
-
-// ---------- Lexer ----------
-
 %import common.CNAME -> NAME
 %import common.ESCAPED_STRING
 %import common.WS_INLINE
