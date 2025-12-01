@@ -1,6 +1,13 @@
-A `member` is a unique identifier with a label and possibly also with documentation.
+A `member` is just a unique identifier with a label and possibly also with documentation.
 
 Examples:
 
-- `r1` is the identifier for the member that identifies region 1.
-- `sector_2` is the identifier for the member that identifies sector 2.
+```symphony
+member USA: "United States of America"
+member sector_2: 
+    "mining sector" 
+    """
+    This includes all kinds of extraction from the ground
+    including fossil fuels, metals and gases.
+    """
+```
