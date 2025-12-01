@@ -1,4 +1,4 @@
-Tuples are used to infer scalar parameters and variables from [parameter](Parameters) and [variable](Variables) declarations and in the context of [equation](Equations) declarations.
+Tuples are used to infer scalar [parameter](Parameters) and [variable](Variables) from parameter and variable declarations and in the context of [equation](Equations) declarations.
 
 A `tuple` is a list of [members](Members). 
 
