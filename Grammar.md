@@ -1,4 +1,14 @@
-The following is an incomplete Lark Grammar for Symphony. The most significant gaps relate to **domain expressions** and **equations**.
+The following is a [Lark](https://lark-parser.readthedocs.io/en/stable/grammar.html) [`LALR(1)`](https://lark-parser.readthedocs.io/en/latest/parsers.html) grammar for Symphony.
+
+The LALR(1) parser is a fast efficient contextual parser that can parse most programming languages (For example: Python and Java).
+
+LALR(1) stands for:
+
+* Left-to-right parsing order
+* Rightmost derivation, bottom-up
+* Lookahead of 1 token
+
+It is contextual in the sense that "the contextual lexer communicates with the parser, and uses the parser’s lookahead prediction to narrow its choice of terminals. So at each point, the lexer only matches the subgroup of terminals that are legal at that parser state, instead of all of the terminals."
 
 ```python
 %import common.CNAME -> NAME
