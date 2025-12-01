@@ -23,7 +23,7 @@ category regions: "All regions"
 ]
 ```
 
-The following additional categories are illegal, given the existence of the previous example category declarations:
+The following additional categories are illegal, given the existence of the `regions` and `colours` category declarations:
 
 ```symphony
 
