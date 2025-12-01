@@ -1,7 +1,7 @@
 
-## [[Dimension]] lists
+## Dimension lists
 
-Dimension lists *MUST NOT* be empty.
+[[Dimension]] lists *MUST NOT* be empty.
 
 Each dimension in a list must have a different name but they may have some or all of their members in common.
 
@@ -12,6 +12,8 @@ Examples:
 - `[all_regions, all_sectors]` is a valid dimension list consisting of a dimension called `all_regions` followed by a dimension called  `all_sectors`.
 
 - `[all_regions, region_1]` is a valid dimension list consisting of a dimension called `all_regions` followed by a dimension called  `region_1`.
+
+## Cartesian products
 
 A cartesian product is defined by a dimension list.
 
