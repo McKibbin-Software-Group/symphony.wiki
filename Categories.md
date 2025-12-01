@@ -15,7 +15,8 @@ category colours: "All colours"
 All the available colours
 """
 
-category regions: "All regions" [
+category regions: "All regions" 
+[
     USA,
     AUS,
     ROW
