@@ -16,7 +16,6 @@
 - [[Members]]
 - [[Categories]]
 - [[Dimension]]
-- [[Dimensions]]
 - [[Tuples]]
 - [[Cartesian products]]
 - [[Domains]]
