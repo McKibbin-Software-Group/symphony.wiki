@@ -1,12 +1,13 @@
-A tuple is a list of [[Members]]. 
+A `tuple` is a list of [members](Members). 
 
-Tuples must not be empty.
+Each member in a tuple has a position. That position is, by definition, associated with the [category](Categories) that the member is in.
 
-The members may be repeated in a tuple. 
+Tuples *MUST NOT* be empty.
 
-The members may be from different categories.
+Members *MAY* be repeated in a tuple. 
 
-Each member in a tuple has a position. That position is associated with the Category that the member is in.
+The members in a tuple *MAY* be from different categories.
+
 
 For example:
 
