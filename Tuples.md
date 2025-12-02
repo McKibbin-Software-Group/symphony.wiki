@@ -2,7 +2,7 @@ Tuples are used to infer scalar [parameter](Parameters) and [variable](Variables
 
 A `tuple` is a list of [members](Members). 
 
-Each member in a tuple has a position. That position is, by definition, associated with the [category](Categories) that the member is in.
+Each member in a tuple has a position. That position is, by definition, associated a [category](Categories). That category is, by definition, the category of the member.
 
 Tuples *MUST NOT* be empty.
 
@@ -10,26 +10,13 @@ Members *MAY* be repeated in a tuple.
 
 The members in a tuple *MAY* be from different categories.
 
-
 For example:
 
-- `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. Thus the first position in the tuple is associated with the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the second position in the tuple is associated with the "Industries" category.
-
-Examples:
-
-- `{r1}` is a valid tuple with the `r1` member on its own.
-
-- `{r1,r1}` is a valid tuple with the `r1` member repeated twice.
-
-- `{r1,r2}` is a valid tuple with two members of the `regions` class.
-
-- `{s1,r1}` is a valid tuple with the first member being in the `regions` class and the second member being in the `sectors` class.
-
-- `{}` is empty so it is invalid.
+- `(AUS, Mining)` is a tuple with two members. Assuming that the first member is a country, included in the "Countries" category, then the first position in the tuple is associated with the "Countries" category. The second member is "Mining", included in the "Industries" category, implying that the second position in the tuple is associated with the "Industries" category.
 
 ## The maximal domain of a tuple
 
-All tuples define a "maximal domain". The maximal domain associated with a tuple is the domain defined as the Cartesian Product of the [[Dimensions]] that are the categories associated with each position in the tuple, in the same ordering as the tuple itself.
+All tuples define a "maximal domain". The maximal domain associated with a tuple is the domain defined as [the Cartesian Product](Cartesian products) of the [[Dimensions]] that are the categories associated with each position in the tuple, in the same ordering as the tuple itself.
 
 For example:
 
