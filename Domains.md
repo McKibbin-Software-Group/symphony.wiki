@@ -1,28 +1,63 @@
 
 A `domain` is an ordered subset of tuples.
 
-A domain may be empty.
+## Maximal domains
+
+All tuples are members of a "maximal domain". The maximal domain for a tuple is the cartesian product of the categories associated with each position in the tuple, in the same ordering as the tuple members themselves.
+
+For example:
+
+- `[Australia, Mining]` is a tuple with two members. The first member is a country, included in the `Countries` category. The second member is `Mining`, included in the `Industries` category. Thus the maximal domain for this tuple is defined by the cartesian product of the `Countries` category followed by the `Industries` category.
+
+All tuples in a domain, by definition, have the same maximal domain. Thus, we can say that every domain has a maximal domain. Moreover, we define the ordering of tuples in a domain to be the same as the ordering of the tuples in that domain's maximal domain.
+
+For example, if the maximal domain is:
+
+```text
+[
+    [USA, Mining],
+    [USA, Other],
+    [Australia, Mining],
+    [Australia, Other]
+]
+```
+
+and the domain is the cartesian product of the dimensions [USA] and [Mining, Other], then the tuples in the domain are:
+
+```text
+[
+    [USA, Mining],
+    [USA, Other],
+]
+```
+
+## Domain definitions
 
 Domains can be defined in various ways.
 
-## Defining an empty domain
+### Defining an empty domain
 
-An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
+A domain *MAY* be empty. An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
 
-The following domain is empty:
-    - `{}`
+```symphony
+domain empty_domain: "Empty domain"
+"""
+This domain is empty. It contains no tuples.
+"""
+```
 
-## Domain definitions using cartesian products
 
-The most typical way to define a domain is as a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can be restricted when used with variables or parameters.
+### Domain definitions using cartesian products
 
-For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by dest regions from orig regions, we might restrict the domain to exclude tuples where the dest region and the orig region are the same. 
+The most typical way to define a domain is as a cartesian product where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can also be restricted in useful ways to exclude a subset of the tuples in the cartesian product.
 
-Likewise, we might restrict a domain to exclude all tuples where the good is "nuclear" if the exporting region does not have a nuclear industry.
+For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by destination regions from origin regions, we might restrict the domain to exclude tuples where the destination region and the origin region are the same because countries do not have international trade with themselves. 
+
+Likewise, we might restrict a bilateral trade domain to exclude all tuples where the good is "nuclear" if the exporting region does not have a nuclear industry.
 
 Examples:
 
-With dimensions `[(r1,r2) , (s1,s2)]`:
+With the list of dimensions being `[r1,r2]` followed by `[s1,s2]`:
 
 - the following domains are valid:
     - `{(r1,s1) (r1,s2) (r2,s1) (r2,s2)}`
@@ -61,33 +96,5 @@ Domain derivation is via union. If `A` and `B` are two domains, then defining do
 The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
 
 
-## The maximal domain of a tuple
 
-All tuples are members of a "maximal domain". The maximal domain for a tuple is the cartesian product of the categories associated with each position in the tuple, in the same ordering as the tuple members themselves.
-
-For example:
-
-- `[Australia, Mining] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product of the "Countries" category followed by the "Industries" category.
-
-All tuples in a domain, by definition, have the same maximal domain. Thus, we can say that every domain has a maximal domain. Moreover, we define the ordering of tuples in a domain to be the same as the ordering of the tuples in that domain's maximal domain.
-
-For example, if the maximal domain is:
-
-```text
-[
-    [USA, Mining],
-    [USA, Other],
-    [Australia, Mining],
-    [Australia, Other]
-]
-```
-
-and the Domain is the cartesian product of the dimensions [USA] and [Mining, Other], then the tuples in the domain are:
-
-```text
-[
-    [USA, Mining],
-    [USA, Other],
-]
-```
 
