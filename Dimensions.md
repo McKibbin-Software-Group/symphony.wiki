@@ -23,9 +23,9 @@ Dimension expressions allow dimensions to be defined using operations involving 
 The following valid dimension declarations assume the existence of the declarations in the [Category examples](Categories).
 
 ```symphony
-    dimension destinations: "All destination regions" countries 
+    dimension destinations: "All destination regions" regions 
     dimension only_USA: "USA" [USA]
-    dimension not_USA: "All regions except the USA created using the exclusion operator" countries - [USA]
+    dimension not_USA: "All regions except the USA created using the exclusion operator" regions - [USA]
     dimension origins: "All regions created using the union operator" not_USA + only_USA
 ```
 
