@@ -67,7 +67,7 @@ All tuples are members of a "maximal domain". The maximal domain for a tuple is 
 
 For example:
 
-- `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product of the "Countries" category followed by the "Industries" category.
+- `[Australia, Mining] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product of the "Countries" category followed by the "Industries" category.
 
 All tuples in a domain, by definition, have the same maximal domain. Thus, we can say that every domain has a maximal domain. Moreover, we define the ordering of tuples in a domain to be the same as the ordering of the tuples in that domain's maximal domain.
 
