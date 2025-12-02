@@ -48,11 +48,11 @@ An empty domain is declaring by specifying its name and label and optional docum
 domain empty_domain: "Empty domain"
 ```
 
-### Domain definitions using cartesian products from dimension lists
+### Cartesian product domain definitions
 
-A common way to define a domain is as a cartesian product of a list of dimensions. In this case, the domain is all of the tuples in the cartesian product. 
+A common way to define a domain is as a Cartesian product of a list of dimensions. In this case, the domain is all of the tuples in the Cartesian product. 
 
-Drawing on the [dimension](Dimensions) examples:
+Building on the [dimension](Dimensions) examples:
 
 ```symphony
 domain regions_domain: "All regions" 
@@ -79,51 +79,59 @@ domain energy_and_mining_for_all_countries: "Energy and mining sectors in all si
 
 ### Restricting domains
 
-However, domains can also be restricted in useful ways to exclude a subset of the tuples in the cartesian product.
+Domains can also be restricted in useful ways to exclude subsets of the tuples in the cartesian product.
 
-For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by destination regions from origin regions, we might restrict the domain to exclude tuples where the destination region and the origin region are the same because countries do not have international trade with themselves. 
+For example, a bilateral trade variable, defined over the domain of goods imported by destination regions from origin regions, the domain is an ordered set of tuples that include the good, the destination region and the origin region. However regions do not import from themselves. We can eliminate all tuples from the domain that is the Cartesian product of the `goods` dimension, the `destination` regions and the `origin` regions where the member from the destination region dimension matches the member from the origin region dimension.
 
 Likewise, we might restrict a bilateral trade domain to exclude all tuples where the good is "nuclear" if the exporting region does not have a nuclear industry.
 
-Examples:
+Restrictions are imposed on a domain by specifying constraints on the members in the tuples in that domain.
 
-With the list of dimensions being `[r1,r2]` followed by `[s1,s2]`:
+Restrictions are expressed in terms of the position of the member in the tuple and the relationship of it to one of the other members in the tuple. 
 
-- the following domains are valid:
-    - `{(r1,s1) (r1,s2) (r2,s1) (r2,s2)}`
-    - `{(r1,s1) (r2,s1)}`
+For example, in a 3 member tuple, `1 = 2` imposes the restriction on the domain that all tuples must have the same value for the member in the first position and the member in the second position. Position counting starts at 1.
 
-- the following domains are invalid:
-    - `{(r2,s2) (r1,s1)}` - the tuple ordering does not match that in the cartesian product.
-    - `{(r2,s2,z2)}` - the tuple includes a third member when the cartesian product is defined over a set list with just 2 sets.
-    - `{(r2,s3)}` - the tuple includes a second member that is not in the second set in the set list.
-    - `{(s2,s1)}` - the first member is not a member of the first set in the set list.
-    - `{(r2,s2) (r2,s2)}` - not every tuple in the domain is unique.
+To exclude all tuples where the members are the same in positions 1 and 3, the restriction would be `1 != 3`.
 
-This domain is typically used for global [[Variables]] and [[Parameters]].
+Example domain definitions that involve restrictions:
 
-## Domain definition using constraints within dimensions
+```symphony
+dimension origins: "Origin regions"
+    regions 
 
+dimension destinations: "Destination regions"
+    regions
 
-## Domain definition using subtraction
+domain bilateral_trade: "Bilateral trade flows" 
+    (origins, destinations | 1 != 2) 
+    """Bilateral trade flows"""
 
-Domains can be defined by using subtraction of one domain from another.
+domain bilateral_trade_by_sector: "Bilateral trade flows by sector" 
+    (sectors, origins, destinations | 2 != 3) 
+    """Bilateral trade flows by sector"""
+```
 
-Both domains involved in a subtraction must contain identically structured [[Tuples]].
+## Domain definition using unions and exclusion
 
-Domain derivation is via subtraction. If `A` and `B` are two domains, then defining domain `C=A-B` implies that C is all of the tuples in `A` that are not in `B`. 
+Domains can be defined by using unions of two domains or exclusion of one domain from another.
 
-The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
+Both domains involved in a union or an exclusion *MUST* contain tuples of the same length.
 
-## Domain definition using addition
+Both domains involved in a union or an exclusion *MUST* contain tuples with members from the same category at the same position in the tuple.
 
-Domains can be defined by using addition of one domain to another.
+#### Domain exclusions
 
-Both domains involved in an addition must contain identically structured [[Tuples]].
+If `A` and `B` are two domains, then defining domain `C=A-B` implies that C is all of the tuples in `A` that are not in `B`. 
 
-Domain derivation is via union. If `A` and `B` are two domains, then defining domain `C=A+B` implies that C is all of the tuples in `A` and all of the tuples in `B`. 
+Note that `B` *MAY* include tuples that are not in `A`. These have no effect on the exclusion.
 
-The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
+The ordering of the tuples in `C` matches the ordering of the tuples in their maximal domain, by definition.
+
+#### Domain unions
+
+If `A` and `B` are two domains, then defining domain `C=A+B` implies that C is all of the tuples in `A` and all of the tuples in `B`. 
+
+The ordering of the tuples in `C` matches the ordering of the tuples in their maximal domain, by definition.
 
 
 
