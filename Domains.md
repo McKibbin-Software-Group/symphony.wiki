@@ -1,5 +1,5 @@
 
-A `domain` is an ordered set of tuples. 
+A domain is an ordered set of tuples. 
 
 All tuples in a domain *MUST* be unique.
 
@@ -34,13 +34,13 @@ The domain of the list of dimensions, `[[USA] , [Mining, Other]]`, has a domain 
 ]
 ```
 
-Its maximal domain is defined by the categories, `regions` and `sectors`,  associated with the first and second positions of each tuple in the domain. This maximal domain determines the ordering of the tuples in the domain defined by the list of dimensions, `[[USA] , [Mining, Other]]`.
+Its maximal domain is defined by the categories, `regions` and `sectors`,  associated with the first and second positions of each tuple in the domain. This maximal domain determines the ordering of the tuples in the domain defined by the underlying list of dimensions.
 
-## Domain definitions
+## Domain declarations
 
-Domains can be defined in various ways.
+Domains can be declared in various ways.
 
-### Defining an empty domain
+### Declaration of an empty domain
 
 An empty domain is declaring by specifying its name and label and optional documentation while omitting any other information.
 
@@ -55,13 +55,29 @@ A common way to define a domain is as a cartesian product of a list of dimension
 Drawing on the [dimension](Dimensions) examples:
 
 ```symphony
-domain regions_domain: "All sectors" [regions]
+domain regions_domain: "All regions" 
+    product(regions)
 
-domain sectors_regions_domain: "All sectors for all regions" [sectors, regions]
+domain sectors_regions_domain: "All sectors for all regions"
+    product(sectors, regions)
+
+dimension countries: "regions that are a single country" 
+    [USA, AUS]
+
+dimension energy_and_mining: "Energy and mining sectors" 
+    [energy, mining]
+
+domain energy_and_mining_for_all_countries: "Energy and mining sectors in all single country regions"
+    product(energy_and_mining, countries)
 ```
 
-`regions_domain ` is a list of tuples `[(USA), (AUS), (ROW)]`, noting that the tuples are in the same order as the members of the regions dimension.
+`regions_domain ` is the list of tuples `[(USA), (AUS), (ROW)]`, where each tuples contains just one member. Note that the tuples are in the same order as the members of the `regions` dimension.
 
+`sectors_regions_domain` is the same list of tuples shown for the maximal domain of `[regions, sectors]`.
+
+`energy_and_mining_for_all_countries`is the list of tuples `[(energy, USA), (energy, AUS), (mining, USA), (mining, AUS)]`. Note that the tuples are in the same order as those in the maximal domain defined by the [sectors, regions] list of categories (dimensions)
+
+### Restricting domains
 
 However, domains can also be restricted in useful ways to exclude a subset of the tuples in the cartesian product.
 
