@@ -1,11 +1,14 @@
-`Parameters` are a special type of [variable](Variables) with a value, determined outside of the model, that must be constant for each tuple in its domain.
+`Parameters` are values that are, determined outside of the model. They are defined over a [domain](Domains) and have a value for each tuple in that domain. Those values *MAY* differ across tuples in the domain.
 
-Like variables, parameters can be defined over the empty domain imply a single **global** scalar parameter.
+Like [variables](Variables), parameters can be defined over the empty domain. Such parameters have a fixed scalar value.
 
+Parameters *MAY* be used on the right-hand side of [equations](Equations)
 
-Parameters may be used on the right-hand side of equations and is shown in this documentation of those generic functions using the symbol `P`.
+Examples, building on the example domains:
 
-Examples:
+```symphony
+
+```
 
 If the parameter `population` is defined over the domain `{(r1),(r2)}` then it will have two constant values, `population(r1)` and `population(r2)`.
 
