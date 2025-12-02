@@ -11,29 +11,30 @@ All tuples are members of a "maximal domain". The maximal domain for a tuple is 
 
 For example:
 
-- `[Australia, Mining]` is a tuple with two members. The first member is a country, included in the `Countries` category. The second member is `Mining`, included in the `Industries` category. Thus the maximal domain for this tuple is defined by the cartesian product of the `Countries` category followed by the `Industries` category.
+- `[AUS, mining]` is a tuple with two members. The first member is a country, included in the `regions` category. The second member is `mining`, included in the `sectors` category. Thus the maximal domain for this tuple is defined by the cartesian product of the `Countries` category followed by the `Industries` category.
 
 All tuples in a domain, by definition, have the same maximal domain. Thus, we can say that every domain has a maximal domain. Moreover, we define the ordering of tuples in a domain to be the same as the ordering of the tuples in that domain's maximal domain.
 
-For example, if the maximal domain is:
+For example, the maximal domain for `[regions, sectors]` is:
+
+```text
+[
+    [USA, energy],[USA, mining],[USA, agriculture],[USA, manufacturing],[USA, services],
+    [AUS, energy],[AUS, mining],[AUS, agriculture],[AUS, manufacturing],[AUS, services],
+    [ROW, energy],[ROW, mining],[ROW, agriculture],[ROW, manufacturing],[ROW, services]
+]
+```
+
+The domain of the list of dimensions, `[[USA] , [Mining, Other]]`, has a domain with the following tuples:
 
 ```text
 [
     [USA, Mining],
     [USA, Other],
-    [Australia, Mining],
-    [Australia, Other]
 ]
 ```
 
-and the domain is the cartesian product of the dimensions [USA] and [Mining, Other], then the tuples in the domain are:
-
-```text
-[
-    [USA, Mining],
-    [USA, Other],
-]
-```
+Its maximal domain is defined by the categories, `regions` and `sectors`,  associated with the first and second positions of each tuple in the domain. This maximal domain determines the ordering of the tuples in the domain defined by the list of dimensions, `[[USA] , [Mining, Other]]`.
 
 ## Domain definitions
 
