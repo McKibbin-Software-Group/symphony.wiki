@@ -15,7 +15,7 @@
 - [[Entities]]
 - [[Members]]
 - [[Categories]]
-- [[Dimension]]
+- [[Dimensions]]
 - [[Tuples]]
 - [[Domains]]
 - [[Variables]]
