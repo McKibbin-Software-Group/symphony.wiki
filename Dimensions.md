@@ -11,7 +11,7 @@ A dimension *MUST NOT* be empty.
 Dimensions *MAY* be declared using:
 
 * lists of members, or
-* `dimension expressions` involving implicit dimensions (represented by lists of members) and references to other dimensions.
+* dimension expressions involving implicit dimensions (represented by lists of members) and references to other dimensions.
 
 ## Dimension expressions
 
