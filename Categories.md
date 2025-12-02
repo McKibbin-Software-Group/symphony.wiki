@@ -9,11 +9,6 @@ A category is special type of [dimension](Dimensions) and *MAY* be referenced in
 The following examples assume the existence of the declarations in [the Members examples](Members).
 
 ```symphony
-category colours: "All colours" 
-    [red, green, blue] 
-"""
-All the available colours
-"""
 
 category regions: "All regions" 
 [
@@ -21,12 +16,26 @@ category regions: "All regions"
     AUS,
     ROW
 ]
+
+category sectors: "All sectors" 
+[
+    energy,
+    mining,
+    agriculture,
+    manufacturing,
+    services
+]
+
+category colours: "All colours" 
+    [red, green, blue] 
+"""
+All the available colours
+"""
 ```
 
 The following additional categories are illegal, given the existence of the `regions` and `colours` category declarations:
 
 ```symphony
-
 category empty: "Category with no members" []
 
 category multiple_memberships: "Members are also in other categories, regions and colours" [red, USA]
