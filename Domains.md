@@ -41,19 +41,28 @@ Domains can be defined in various ways.
 
 ### Defining an empty domain
 
-An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
+An empty domain is declaring by specifying its name and label and optional documentation while omitting any other information.
 
 ```symphony
 domain empty_domain: "Empty domain"
-"""
-This domain is empty. It contains no tuples.
-"""
 ```
 
+### Domain definitions using cartesian products from dimension lists
 
-### Domain definitions using cartesian products
+A common way to define a domain is as a cartesian product of a list of dimensions. In this case, the domain is all of the tuples in the cartesian product. 
 
-The most typical way to define a domain is as a cartesian product where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can also be restricted in useful ways to exclude a subset of the tuples in the cartesian product.
+Drawing on the [dimension](Dimensions) examples:
+
+```symphony
+domain regions_domain: "All sectors" [regions]
+
+domain sectors_regions_domain: "All sectors for all regions" [sectors, regions]
+```
+
+`regions_domain ` is a list of tuples `[(USA), (AUS), (ROW)]`, noting that the tuples are in the same order as the members of the regions dimension.
+
+
+However, domains can also be restricted in useful ways to exclude a subset of the tuples in the cartesian product.
 
 For example, in a bilateral trade variable IMP(good,dest,orig) defined over the domain of goods imported by destination regions from origin regions, we might restrict the domain to exclude tuples where the destination region and the origin region are the same because countries do not have international trade with themselves. 
 
