@@ -56,10 +56,10 @@ Drawing on the [dimension](Dimensions) examples:
 
 ```symphony
 domain regions_domain: "All regions" 
-    product(regions)
+   (regions)
 
 domain sectors_regions_domain: "All sectors for all regions"
-    product(sectors, regions)
+    (sectors, regions)
 
 dimension countries: "regions that are a single country" 
     [USA, AUS]
