@@ -12,7 +12,7 @@ An empty domain is declaring by specifying its name and label and documentation 
 The following domain is empty:
     - `{}`
 
-## Domain definitions using [[Cartesian Products]]
+## Domain definitions using cartesian products
 
 The most typical way to define a domain is as a `cartesian product` where the ordering of the tuples in the domain is the same as the ordering of the tuples in the cartesian product. A domain can be, and often is, all of the tuples in the cartesian product. However, domains can be restricted when used with variables or parameters.
 
@@ -40,7 +40,6 @@ This domain is typically used for global [[Variables]] and [[Parameters]].
 ## Domain definition using constraints within dimensions
 
 
-
 ## Domain definition using subtraction
 
 Domains can be defined by using subtraction of one domain from another.
@@ -60,4 +59,35 @@ Both domains involved in an addition must contain identically structured [[Tuple
 Domain derivation is via union. If `A` and `B` are two domains, then defining domain `C=A+B` implies that C is all of the tuples in `A` and all of the tuples in `B`. 
 
 The ordering of the tuples in `C` must match the ordering of the tuples in their maximal domain.
+
+
+## The maximal domain of a tuple
+
+All tuples are members of a "maximal domain". The maximal domain for a tuple is the cartesian product of the categories associated with each position in the tuple, in the same ordering as the tuple members themselves.
+
+For example:
+
+- `["Australia", "Mining"] is a tuple with two members. The first member is a country, included in the "Countries" category. The second member is "Mining", included in the "Industries" category. Thus the maximal domain for this tuple is defined by the cartesian product of the "Countries" category followed by the "Industries" category.
+
+All tuples in a domain, by definition, have the same maximal domain. Thus, we can say that every domain has a maximal domain. Moreover, we define the ordering of tuples in a domain to be the same as the ordering of the tuples in that domain's maximal domain.
+
+For example, if the maximal domain is:
+
+```text
+[
+    [USA, Mining],
+    [USA, Other],
+    [Australia, Mining],
+    [Australia, Other]
+]
+```
+
+and the Domain is the cartesian product of the dimensions [USA] and [Mining, Other], then the tuples in the domain are:
+
+```text
+[
+    [USA, Mining],
+    [USA, Other],
+]
+```
 
