@@ -33,7 +33,7 @@ Note that a category is also a dimension and can be used in dimension declaratio
 
 ## Dimension lists
 
-[[Dimension]] lists *MUST NOT* be empty.
+[Dimension](Dimensions) lists *MUST NOT* be empty.
 
 Each dimension in a list must have a different name but they may have some or all of their members in common.
 
