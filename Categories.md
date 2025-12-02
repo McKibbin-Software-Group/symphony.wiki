@@ -4,7 +4,7 @@ A category *MUST NOT* be empty.
 
 All [[members]] *MUST* be included in exactly one `category`.
 
-A category is special type of [[Dimension]] and *MAY* be referenced in any place that a dimension is referenced.
+A category is special type of [dimension](Dimensions) and *MAY* be referenced in any place that a dimension is referenced.
 
 The following examples assume the existence of the declarations in [the Members examples](Members).
 
