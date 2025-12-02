@@ -36,7 +36,8 @@ All the available colours
 The following additional categories are illegal, given the existence of the `regions` and `colours` category declarations:
 
 ```symphony
-category empty: "Category with no members" []
+category empty: "A category with no members is illegal" []
 
-category multiple_memberships: "Members are also in other categories, regions and colours" [red, USA]
+member cat: "cat" "Animals in the felix genus"
+category multiple_memberships: "A member (USA) is also in the regions category so this is illegal" [cat, USA]
 ```
