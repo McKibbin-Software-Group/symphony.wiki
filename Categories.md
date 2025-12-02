@@ -33,7 +33,7 @@ All the available colours
 """
 ```
 
-The following additional categories are illegal, given the existence of the `regions` and `colours` category declarations:
+The following are examples of illegal categories, given the existence of the `regions` and `colours` category declarations:
 
 ```symphony
 category empty: "A category with no members is illegal" []
