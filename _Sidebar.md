@@ -17,7 +17,6 @@
 - [[Categories]]
 - [[Dimension]]
 - [[Tuples]]
-- [[Cartesian products]]
 - [[Domains]]
 - [[Variables]]
     - [[Parameters]]
