@@ -35,7 +35,9 @@ Note that a category is also a dimension and can be used in dimension declaratio
 
 [Dimension](Dimensions) lists *MUST NOT* be empty.
 
-Each dimension in a list must have a different name but they may have some or all of their members in common.
+Each dimension in a dimension list *MUST* have a different name.
+
+Dimensions in a dimension list *MAY* have members in common.
 
 The ordering of a dimension list is strict.
 
