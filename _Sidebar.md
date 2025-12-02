@@ -18,6 +18,7 @@
 - [[Dimensions]]
 - [[Tuples]]
 - [[Domains]]
+- [[Units]]
 - [[Parameters]]
 - [[Variables]]
     - [[Exogenous variables]]
