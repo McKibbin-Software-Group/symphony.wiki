@@ -1,5 +1,9 @@
 
-A `domain` is an ordered subset of tuples.
+A `domain` is an ordered set of tuples. 
+
+All tuples in a domain *MUST* be unique.
+
+A domain *MAY* be empty.
 
 ## Maximal domains
 
@@ -37,7 +41,7 @@ Domains can be defined in various ways.
 
 ### Defining an empty domain
 
-A domain *MAY* be empty. An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
+An empty domain is declaring by specifying its name and label and documentation etc but omitting any other information about the tuples in the domain.
 
 ```symphony
 domain empty_domain: "Empty domain"
