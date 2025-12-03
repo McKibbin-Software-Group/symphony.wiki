@@ -50,4 +50,11 @@ PIM = EXCH(orig) + PRX(orig)#dest - EXCH(dest);
 
 variable NEER(regions)) 'trade-weighted exchange rate, FC/domestic' end,idx,logged ;
 NEER(dest) = - sum(orig, eer_weight*(EXCH(orig)#dest-EXCH(dest)) ) ;
+
+variable INTN(regions) 'interest rate, short (policy), nominal' stl,pct ;
+INTN =    mrule_r*INTL
+        + mrule_ex*(EXCH - EXCL - EXCX)
+        + mrule_1*(INFL - INFX)
+        + mrule_8*((ln(OUTP)-ln(OUTL)) - ROGY)
+         ;
 ```
