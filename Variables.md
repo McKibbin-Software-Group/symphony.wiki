@@ -13,6 +13,18 @@ Variables *MAY* also have a unit of measurement for their representation as devi
 Example variable declarations
 
 ```symphony
+variable real_gdp: "Real Gross Domestic Product"
+    domain=(regions)
+    unit=gdp
+    deviation_unit=percent_of_gdp
+    logged=False
+
+variable INTN: "Nominal interest rate"
+    domain=(regions)
+    unit=percent
+    deviation_unit=percentage_points
+    """One-year government interest rate"""
+
 variable bilateral_imports: "Bilateral imports" 
     domain=bilateral_by_sector 
     unit=gdp
