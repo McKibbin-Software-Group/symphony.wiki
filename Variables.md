@@ -87,5 +87,3 @@ region_CHN: REXN = REXB ;
 ```
 
 The key identifier for `stl` variables, differentiating them from `end` variables is that they are paired with `sta` variables that are defined to be their lagged value and those sta variables are used on the RHS of the model. This is not the case for `end` variables.
-
-We could eliminate the need to define lagged versions of `stl` variables for inclusion on the RHS of the equations, instead allowing for  inclusion of lag(X) on the RHS of an equation. Then we would identify `stl` variables as variables that enter the LHS as X and the RHS as lag(X). The lag(X) terms on the RHS would become part of the `yxr` vector.
