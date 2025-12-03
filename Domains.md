@@ -69,6 +69,10 @@ dimension energy_and_mining: "Energy and mining sectors"
 
 domain energy_and_mining_for_all_countries: "Energy and mining sectors in all single country regions"
     product(energy_and_mining, countries)
+
+domain sectors_by_region: "Each sector for each region" 
+    (sectors, regions)
+
 ```
 
 `regions_domain ` is the list of tuples `[(USA), (AUS), (ROW)]`, where each tuples contains just one member. Note that the tuples are in the same order as the members of the `regions` dimension.
