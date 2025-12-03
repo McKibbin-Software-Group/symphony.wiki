@@ -16,7 +16,6 @@ The following variable types are defined:
 
 ### Variables with values determined outside of the model
 
-- [[Parameters]]
 - [[Exogenous variables]]
 
 ### Variables with values determined by model equations
