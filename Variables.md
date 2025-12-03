@@ -12,30 +12,24 @@ Variables *MAY* also have a unit of measurement for their representation as devi
 
 Variables have a `type` that indicates how it can be used in the left-hand and right-hand sides of equations. Thus, variable type is inferable from the use of the variable in the equations of the model. Model validation *MUST* indicate variables that enter equations in ways that leave the variable type ambiguous.
 
-The following variable types are defined:
+[[Exogenous variables]] are variables with values that are determined outside of the model. They *MUST* only be used on the right-hand side of equations
 
-### Variables with values determined outside of the model
-
-- [[Exogenous variables]]
-
-### Variables with values determined by model equations
-
-Variables with values defined by model equations are referred to collectively as `endogenous variables`. There are four sub-types of endogenous variables.
+Variables with values defined by model equations are referred to collectively as `endogenous variables`. There are four sub-types of endogenous variables:
 
 - [[State variables]]
 - [[Costate variables]]
 - [[Expected next-period state variables]]
 - [[Other endogenous variables]]
 
-## Variable summary table
+The following table sets out the rules for determining the type for each variable
 
 | Type         | SYM  | LHS vector               | RHS vector 1           | RHS vector 2          | How to identify/validate |
 |:---          | :--- | :---                     | :---                   | :---                  | :--- |
-| Parameter    | par  |                          |                        |                       | Declaration |
-| Exogenous    | exo  |                          | `exo` = $X_t$          |                       | No equation |
-| State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         | `lead()` on LHS |
-| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_{t}$        | `yxr` = $S_{t-1}$ (never used though)    | |
-| Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         | Like state but declaration <br> required due to expectatation on LHS. |
-| Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | No lead() on LHS or RHS |
-| E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead()` on RHS |
+| Exogenous    | exo  |                          | `exo` = $X_t$          |                       | Not on the LHS of any equation |
+| State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         | `lead(S)` on LHS of equation |
+| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_t$          | `yxr` = $S_{t-1}$ (never used though)    | S on LHS of equation and S on RHS of equations |
+| Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         | E(lead(J)) on LHS of equation |
+| Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | Z on LHS and RHS of equations |
+| E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead(R)` on RHS of equations |
 
+**Key question: What is the difference between stl variables and end variables?**
