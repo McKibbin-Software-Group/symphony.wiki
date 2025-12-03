@@ -24,5 +24,11 @@ Because variable types are determined by their equations, it is possible to have
 ## Example equations
 
 ```symphony
+equation:
+    INVP = sum(sectors,1|INV)
+
+equation:
+    INVT = INVP + INVY + INVZ
+
 
 ```
