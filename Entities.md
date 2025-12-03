@@ -8,7 +8,7 @@ Some properties are only associated with entities of a given type.
 
 All entities *MAY* have the following properties:
 
-1. An identifier. All entity identifiers *MUST* be unique. 
+1. An identifier. All entity identifiers *MUST* be unique.
 2. A short label.
 3. lengthy documentation.
 
