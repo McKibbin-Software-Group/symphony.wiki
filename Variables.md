@@ -10,6 +10,19 @@ Variables *MAY* have a unit of measurement. Variables without a unit of measurem
 
 Variables *MAY* also have a unit of measurement for their representation as deviations from some baseline.
 
+Example variable declarations
+
+```symphony
+variable bilateral_imports: "Bilateral imports" 
+    domain=bilateral_by_sector 
+    unit=gdp
+    deviation_unit=percent_of_gdp
+    logged=True
+    """Bilateral imports from origin to destination region, by sector"""
+```
+
+## Variable types
+
 Variables have a `type` that indicates how it can be used in the left-hand and right-hand sides of equations. Thus, variable type is inferable from the use of the variable in the equations of the model. Model validation *MUST* indicate variables that enter equations in ways that leave the variable type ambiguous.
 
 [[Exogenous variables]] are variables with values that are determined outside of the model. They *MUST* only be used on the right-hand side of equations
