@@ -21,3 +21,8 @@ Equations are defined for a variable (the variable with a value that is determin
 
 Because variable types are determined by their equations, it is possible to have variables with the same identifier (e.g. `INTN`) that are different types. For example, remittances for the USA could be the sum of exogenous remittances for all other regions. Then the remittances variable defined over the domain that is (USA) would be endogenous while the remittances variables associated with tuples that are other non-USA regions, would be exogenous. This is a significant differentiator to the SYM language.
 
+## Example equations
+
+```symphony
+
+```
