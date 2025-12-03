@@ -12,8 +12,8 @@ parameter rho: "Depreciation rate"
     unit=percent 
 """Depreciation rate for capital stock in all sectors"""
 
-sigma_df: "Elasticity of substitution between domestic and foreign versions of the same good"
-    domain="sectors_and_regions"
+parameter sigma_df: "Elasticity of substitution between domestic and foreign versions of the same good"
+    domain=sectors_by_region
 ```
 
 Note that `sigma_df` has not unit because it is a pure number.
