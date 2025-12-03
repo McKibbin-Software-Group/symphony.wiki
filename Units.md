@@ -13,6 +13,8 @@ Example units of measurement declarations follow.
 ```symphony
 unit percent: "percent"
 
+unit percentage_points: "percentage points"
+
 unit gdp: "gdp" """percent of GDP in the first projection year"""
 
 unit percent_of_gdp: "percent of GDP" """percent of GDP"""
