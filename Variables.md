@@ -10,6 +10,8 @@ Variables *MAY* have a unit of measurement. Variables without a unit of measurem
 
 Variables *MAY* also have a unit of measurement for their representation as deviations from some baseline.
 
+All variables defined by the same declaration (and thus with the same identifier), *MUST* be of the same type.
+
 Example variable declarations
 
 ```symphony
