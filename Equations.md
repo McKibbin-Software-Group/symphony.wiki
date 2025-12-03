@@ -5,7 +5,7 @@
 * exponentiation function e.g. (`^` or `**`)
 * log and exponential functions (`log()` and `exp()`)
 * time shift `lead()` function (note that the `lag()` function is not used in G-Cubed models but perhaps it should be).
-* An E() function to represent the `expectations at time t`. This is to be used on the LHS and RHS of equations to identify costate and expected next-period endogenous variable types.
+* An `E()` function to represent the `expectations at time t`. This is to be used on the LHS and RHS of equations to identify costate and expected next-period endogenous variable types.
 * `sum` across the used members at a specified position in the tuples that make up the domain of a parameter or variable
 * `product` across the used members at a specified position in the tuples that make up the domain of a parameter or variable
 * constants real numeric values (e.g. `1000.0`) that can be expressed using flexible notation (decimals or scientific notation etc.).
