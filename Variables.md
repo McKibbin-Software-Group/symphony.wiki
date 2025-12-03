@@ -33,3 +33,21 @@ The following table sets out the rules for determining the type for each variabl
 | E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead(R)` on RHS of equations |
 
 **Key question: What is the difference between stl variables and end variables?**
+
+### stl variables in SYM representations of G-Cubed models:
+
+- `EXCH`
+```sym
+variable EXCH(regions) 'nominal exchange rate as US$ per LCU' stl,idx,logged ;
+EXCH(USA) = 0 ;
+EXCH(notUSA) = REXN(notUSA) - PRID(notUSA) + PRID(USA) ;
+
+variable EXCL(regions) 'exch rate as US$ per LCU - lagged' sta,idx,logged,lagged ;
+lead(EXCL) = EXCH;
+
+variable PIM(goods_o,dest,orig) 'landed price of imports' end,idx,logged ;
+PIM = EXCH(orig) + PRX(orig)#dest - EXCH(dest);
+
+variable NEER(regions)) 'trade-weighted exchange rate, FC/domestic' end,idx,logged ;
+NEER(dest) = - sum(orig, eer_weight*(EXCH(orig)#dest-EXCH(dest)) ) ;
+```
