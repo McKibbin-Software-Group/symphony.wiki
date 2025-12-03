@@ -4,12 +4,22 @@ Like [variables](Variables), parameters can be defined over the empty domain. Su
 
 Parameters *MAY* be used on the right-hand side of [equations](Equations)
 
-Examples, building on the example domains:
+The following examples, build on the example domains:
 
 ```symphony
+parameter rho: "Depreciation rate" 
+    domain=regions 
+    unit=percent 
+"""Depreciation rate for capital stock in all sectors"""
 
+sigma_df: "Elasticity of substitution between domestic and foreign versions of the same good"
+    domain="sectors_and_regions"
 ```
 
-If the parameter `population` is defined over the domain `{(r1),(r2)}` then it will have two constant values, `population(r1)` and `population(r2)`.
+Note that `sigma_df` has not unit because it is a pure number.
 
-If the parameter `output` is defined over the domain `{(r1,s1),(r1,s2), (r2,s1), (r2,s2)}` then it will have four constant values, `output(r1,s1)`, `output(r1,s2)`, `output(r2,s1)` and `output(r2,s2)`.
+The declaration of `rho` implies a scalar value of the `rho` parameter for each region in the specified domain `USA`, `AUS`, and `ROW`.
+
+The declaration of `sigma_df` implies a scalar value of the `sigma_df` parameter for each combination of a sector with a region.
+
+
