@@ -1,25 +1,25 @@
 ## Variable domains
 
-A `variable` is defined over a domain. There is a scalar variable defined for each tuple in that domain. 
+A `variable` is defined over a domain and implies an ordered set of scalar variables, one for each tuple in the variable's domain. 
 
-Variables defined over the empty domain imply a single **global** scalar variable. These **global variables** are typically used as aggregates of a variable defined over some non-empty domain. Variables defined over the empty domain omit the domain from their declaration.
+There is a special case for variables defined over the empty domain. Those variables imply a single global scalar variable. These global variables are typically aggregates of a variable defined over some non-empty domain. Variables defined over the empty domain omit the domain from their declaration.
 
-The scalar variables are ordered, with the same order as the tuples in the domain.
+The ordered set of scalar variables implied by a variable declaration have the same ordering as the tuples in the variable's domain.
 
-Variables must have a `units` property to support units accounting in equations.
+Variables *MAY* have a unit of measurement. Variables without a unit of measurement have values that are interpreted as pure numbers.
 
-Variables must have a `type` that is inferable from the use of the variable in the equations of the model. It should not need to be an explicit part of the variable declaration. Validation must flag variables that are used in ways that do not fit with the allowed variable types.
+Variables *MAY* also have a unit of measurement for their representation as deviations from some baseline.
 
-The type of a variable restricts how it can be used in the left-hand and right-hand sides of equations. **These restrictions need to be precisely articulated**.
+Variables have a `type` that indicates how it can be used in the left-hand and right-hand sides of equations. Thus, variable type is inferable from the use of the variable in the equations of the model. Model validation *MUST* indicate variables that enter equations in ways that leave the variable type ambiguous.
 
 The following variable types are defined:
 
-## Variables with values defined outside of the model
+### Variables with values determined outside of the model
 
-- [[Parameters]] - $P$ in all periods 
-- [[Exogenous variables]] - $X_t$ in period $t$
+- [[Parameters]]
+- [[Exogenous variables]]
 
-## Variables with values defined by model equations
+### Variables with values determined by model equations
 
 Variables with values defined by model equations are referred to collectively as `endogenous variables`. There are four sub-types of endogenous variables.
 
