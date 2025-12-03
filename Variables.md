@@ -32,13 +32,15 @@ The following table sets out the rules for determining the type for each variabl
 | Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | Z on LHS and RHS of equations |
 | E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead(R)` on RHS of equations |
 
-**Key question: What is the difference between stl variables and end variables?**
-
 ### stl variables in SYM representations of G-Cubed models:
+
+`stl` variables are the most complex variable types to identify. The following `stl` variables are used in typical G-Cubed models.
 
 - `EXCH`
 - `INTN`
 - `REXB`
+
+In the SYM language, their usage is as follows.
 
 ```sym
 variable EXCH(regions) 'nominal exchange rate as US$ per LCU' stl,idx,logged ;
@@ -83,3 +85,7 @@ variable REXN(regions) 'real exchange rate with capital controls' end,idx,logged
 region_CHN: REXN = REXB ;
 
 ```
+
+The key identifier for `stl` variables, differentiating them from `end` variables is that they are paired with `sta` variables that are defined to be their lagged value and those sta variables are used on the RHS of the model. This is not the case for `end` variables.
+
+We could just drop the need to define lagged versions of `stl` variables for inclusion on the RHS of the equations, instead just including lag(X) on the RHS of the equation. Then we would identify `stl` variables as variables that enter the LHS as X and the RHS as lag(X) (essentially specifying the value for `yxr` vector for the `stl` variable), and possibly also X.
