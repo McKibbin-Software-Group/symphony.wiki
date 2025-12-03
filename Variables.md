@@ -27,7 +27,7 @@ The following table sets out the rules for determining the type for each variabl
 |:---          | :--- | :---                     | :---                   | :---                  | :--- |
 | Exogenous    | exo  |                          | `exo` = $X_t$          |                       | Not on the LHS of any equation |
 | State        | sta  | `x1l` = $S_{t+1}$        |                        | `yxr` = $S_t$         | `lead(S)` on LHS of equation |
-| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_t$          | `yxr` = $S_{t-1}$ (never used though)    | S on LHS of equation model includes a lagged version of the same variable that is also used on the RHS of equations |
+| Lagged state | stl  | `x1l` = $S_{t}$          | `x1r` = $S_t$          | `yxr` = $S_{t-1}$ (never used though)    | S on LHS of equation and the model includes a lagged version of the same variable that is also used on the RHS of equations |
 | Costate      | cos  | `j1l` = $E_t(J_{t+1})$   |                        | `yjr` = $J_t$         | E(lead(J)) on LHS of equation |
 | Endogenous   | end  | `z1l` = $Z_t$            | `z1r` = $Z_t$          |                       | Z on LHS and RHS of equations |
 | E(Endogenous)| ets  | `zel` = $R_t$            | `zer` = $R_t$          | `exz` = $E_t(R_{t+1})$| `lead(R)` on RHS of equations |
