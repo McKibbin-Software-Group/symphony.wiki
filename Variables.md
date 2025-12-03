@@ -36,9 +36,9 @@ The following table sets out the rules for determining the type for each variabl
 
 `stl` variables are the most complex variable types to identify. The following `stl` variables are used in typical G-Cubed models.
 
-- `EXCH`
-- `INTN`
-- `REXB`
+- `EXCH` paired with `EXCL`
+- `INTN` paired with `INTL`
+- `REXB` paired with `REXL`
 
 In the SYM language, their usage is as follows.
 
