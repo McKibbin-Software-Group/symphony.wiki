@@ -37,6 +37,9 @@ The following table sets out the rules for determining the type for each variabl
 ### stl variables in SYM representations of G-Cubed models:
 
 - `EXCH`
+- `INTN`
+- `REXB`
+
 ```sym
 variable EXCH(regions) 'nominal exchange rate as US$ per LCU' stl,idx,logged ;
 EXCH(USA) = 0 ;
@@ -57,4 +60,26 @@ INTN =    mrule_r*INTL
         + mrule_1*(INFL - INFX)
         + mrule_8*((ln(OUTP)-ln(OUTL)) - ROGY)
          ;
+
+variable INTL(regions) 'interest rate, short-run, nominal - lagged' sta,pct,lagged ;
+lead(INTL) = INTN ;
+
+variable INAS(regions) 'nominal USD net interest payments on foreign assets' end,gdp ;
+INAS = sum( currency, INTN(currency)*exp(REXN(currency))*ASSE ) ;
+
+variable INTF(regions) 'risk free interest rate, short-run, real' end,pct ;
+INTF = INTN - lead(PRID) + PRID ;
+
+variable DEFN(regions) 'fiscal deficit (nominal interest rates)' end,gdp ;
+DEFN = DEFI + (INTN - INTR)*BOND ;
+
+variable REXB(region_CHN) 'real exchange rate with capital controls' stl,idx,logged ;
+region_CHN: REXB = (1/(1+alph_rex))*REXL + (alph_rex/(1+alph_rex))*REXC ;
+
+variable REXL(region_CHN) 'real exchange rate with capital controls - lagged' sta,idx,logged,lagged ;
+region_CHN: lead(REXL) = REXB ;
+
+variable REXN(regions) 'real exchange rate with capital controls' end,idx,logged ;
+region_CHN: REXN = REXB ;
+
 ```
