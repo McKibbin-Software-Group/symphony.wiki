@@ -19,6 +19,8 @@ Equations *MAY* indicate that they apply for a part of the domain of the LHS var
 
 Equations are defined for a variable (the variable with a value that is determined by the equation) and a [domain](Domains). The domain for an equation must be a (possibly weak) subset of the domain over which the left-hand side variable is defined.
 
+If you sum a variable across all values of a dimension that is part of its domain definition, then that dimension's tuple position is removed from the domain of the result. When summing across a dimension in a domain with tuples of length 1, then the result has a domain that is the empty set and it is thus defined as a global variable.
+
 ## Example equations
 
 ```symphony
