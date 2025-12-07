@@ -137,6 +137,16 @@ If `A` and `B` are two domains, then defining domain `C=A+B` implies that C is a
 
 The ordering of the tuples in `C` matches the ordering of the tuples in their maximal domain, by definition.
 
+## Domain syntax options
 
+Domain expressions are used to define a domain in domain declarations, parameter declarations, variable declarations and equation declarations.
+
+They are made up of one or more domain terms, combined with union and/or exclusion operators.
+
+Domain terms can be:
+
+* A single domain reference
+* A list of dimensions, defining a domain as a cartesian product of those dimensions
+* A list of members, all from the same category, in which case the domain is the ordered set of single-member tuples that are formed from that list of members that are deemed to be an implicit dimension declaration.
 
 
