@@ -2,7 +2,7 @@ Variables, including parameters, *MAY* have units of measurement.
 
 Variables, that are not parameters, *MAY* also have units of measurement to use when representing them as deviations from some baseline value.
 
-If the units of measurement is not specified, then the variables are pure numbers.
+If the units of measurement is not specified, then the parameters or variables are pure numbers.
 
 Units of measurement *MUST* be declared as part of the model. A unit of measurement declaration *MUST* include an identifier and it *MUST* include a text label. It *MAY* also include documentation.
 
