@@ -25,7 +25,7 @@ If you sum a variable across all values of a dimension that is part of its domai
 
 ```symphony
 equation:
-    INVP = sum(sectors,1|INV)
+    INVP = sum(sectors|INV(1))
 
 equation:
     INVT = INVP + INVY + INVZ
