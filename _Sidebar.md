@@ -12,8 +12,8 @@
 
 ### Formal definitions
 
-- [[Entities]]
 - [[Includes]]
+- [[Entities]]
 - [[Members]]
 - [[Categories]]
 - [[Dimensions]]
