@@ -14,3 +14,5 @@ where FILE_PATH *MUST* be either an absolute path to another file or a relative 
 
 All files included in the set of files *MUST* only contain Symphony declarations.
 
+**Should we impose rules on the FILE_PATH format to make sure that models are portable across operating systems?**
+
