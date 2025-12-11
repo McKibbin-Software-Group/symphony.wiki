@@ -64,16 +64,16 @@ Ensure that all declaration objects include file and line position details about
 
 Note that there is **no dependence on order**; everything is "seen" once this pass finishes.
 
-### Pass 3: resolve and evaluate dependency graphs
+### Pass 4: resolve and evaluate dependency graphs
 
-#### 3a. Resolve categories against members
+#### 4a. Resolve categories against members
 
   * Check that all members in a category exist.
   * Ensure that all members are in exactly one category.
 
 There is no graph needed for this stage: categories only depend on members, not on other categories.
 
-#### 3b. Resolve dimensions via a `dimension dependency graph`
+#### 4b. Resolve dimensions via a `dimension dependency graph`
 
 * Each `DimensionDeclaration` has an expression `DimensionExpression`.
 * From the AST of the expression, extract the **set of dimension names** it refers to and the members that are referred to directly.
@@ -86,7 +86,7 @@ This will result in a mapping from each dimension to its members:
 dimension_members: Dict[str, List[str]]
 ```
 
-#### 3c. Resolve domains via a `domain dependency graph`
+#### 4c. Resolve domains via a `domain dependency graph`
 
 Domains are structurally the same problem as dimensions:
 
@@ -114,7 +114,7 @@ resolved_domains: Dict[str, DomainObject]
 
 Again, there is no order constraint in the Symphony file; it’s purely determined by the dependency graphs.
 
-#### 3d. Resolve parameters and variables against domains
+#### 4d. Resolve parameters and variables against domains
 
 * For each `ParameterDeclaration` / `VariableDeclaration`:
 
@@ -123,7 +123,7 @@ Again, there is no order constraint in the Symphony file; it’s purely determin
 
 These declarations do **not** need a graph. Just check that the domain exists.
 
-#### 3e. Resolve equations
+#### 4e. Resolve equations
 
 * For each `EquationDeclaration`:
 
