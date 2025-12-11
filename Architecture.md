@@ -64,7 +64,7 @@ Ensure that all declaration objects include file and line position details about
 
 Note that there is **no dependence on order**; everything is "seen" once this pass finishes.
 
-### Pass 4: resolve and evaluate dependency graphs
+### Pass 4: Resolve and evaluate dependency graphs
 
 #### 4a. Resolve categories against members
 
