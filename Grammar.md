@@ -10,7 +10,38 @@ It is parsed using Lark's [`LALR(1)`](https://lark-parser.readthedocs.io/en/late
 
 It is contextual in the sense that "the contextual lexer communicates with the parser, and uses the parser’s lookahead prediction to narrow its choice of terminals. So at each point, the lexer only matches the subgroup of terminals that are legal at that parser state, instead of all of the terminals."
 
-```python
+```lark
+SUM: "sum"
+PROD: "prod"
+INCLUDE: "include"
+MEMBER: "member"
+CATEGORY: "category"
+DIMENSION: "dimension"
+DOMAIN: "domain"
+PARAMETER: "parameter"
+VARIABLE: "variable"
+UNIT: "unit"
+DEVIATION_UNIT: "deviation_unit"
+EQUATION: "equation"
+LOGGED: "logged"
+INTERTEMPORAL: "intertemporal"
+LEFT_SQUARE_BRACKET: "["
+RIGHT_SQUARE_BRACKET: "]"
+
+LEFT_ROUND_BRACKET: "("
+RIGHT_ROUND_BRACKET: ")"
+CONDITIONAL: "|"
+EQUALS: "="
+NOT_EQUALS: "!="
+PLUS: "+"
+MINUS: "-"
+MULTIPLY: "*"
+DIVIDE: "/"
+
+TRUE: "True" | "true"
+FALSE: "False" | "false"
+boolean: TRUE | FALSE
+
 %import common.CNAME -> NAME
 %import common.ESCAPED_STRING
 %import common.WS_INLINE
@@ -23,30 +54,18 @@ It is contextual in the sense that "the contextual lexer communicates with the p
 
 // Line comments (allow both shell-style and C++-style comments)
 %ignore /#[^\n]*/
-%ignore /\/\/[^\n]*/
 
 // Triple-quoted documentation string (non-greedy, spans lines)
 TRIPLE_STRING: /\"\"\"(.|\n|\r)*?\"\"\"/
 
-LEFT_SQUARE_BRACKET: "["
-RIGHT_SQUARE_BRACKET: "]"
-
-LEFT_ROUND_BRACKET: "("
-RIGHT_ROUND_BRACKET: ")"
-CONDITIONAL: "|"
-EQUALS: "="
-NOT_EQUALS: "!="
-PLUS: "+"
-MINUS: "-"
-
-TRUE: "True" | "true"
-FALSE: "False" | "false"
+FILE_PATH: ESCAPED_STRING
 
 // ---------- Parser ----------
 
 start: declaration+
 
-declaration: member_declaration
+?declaration: include_declaration
+           | member_declaration
            | category_declaration
            | dimension_declaration
            | domain_declaration
@@ -55,14 +74,16 @@ declaration: member_declaration
            | equation_declaration
            | unit_declaration
 
-member_declaration:     "member"     NAME ":" label documentation?
-category_declaration:   "category"   NAME ":" label member_list documentation?
-dimension_declaration:  "dimension"  NAME ":" label dimension_expression documentation?
-domain_declaration:     "domain"     NAME ":" label domain_expression? documentation?
-parameter_declaration:  "parameter"  NAME ":" label domain? unit  documentation?
-variable_declaration:   "variable"   NAME ":" label domain? unit deviation_unit logged? intertemporal? documentation?
-equation_declaration:   "equation"   NAME ":" label domain? equation_expression documentation?
-unit_declaration:       "unit"       NAME ":" label documentation?
+include_declaration: INCLUDE FILE_PATH
+
+member_declaration:     MEMBER  NAME ":" label documentation?
+category_declaration:   CATEGORY NAME ":" label member_list documentation?
+dimension_declaration:  DIMENSION NAME ":" label dimension_expression documentation?
+domain_declaration:     DOMAIN NAME ":" label domain_expression? documentation?
+parameter_declaration:  PARAMETER NAME ":" label (DOMAIN EQUALS domain_expression)? unit? documentation?
+variable_declaration:   VARIABLE NAME ":" label (DOMAIN EQUALS domain_expression)? unit? deviation_unit? logged? intertemporal? documentation?
+unit_declaration:       UNIT NAME ":" label documentation?
+equation_declaration:   EQUATION ":" label domain_expression? equation_expression documentation?
 
 label: ESCAPED_STRING
 
@@ -70,101 +91,117 @@ documentation: TRIPLE_STRING
 
 name_list: NAME ("," NAME)*
 
-# Domain list is a list of domains and/or dimension names.
-domain_list: name_list
+member_list: "[" name_list "]"
 
-member_list: LEFT_SQUARE_BRACKET name_list RIGHT_SQUARE_BRACKET
+unit: UNIT "=" unit_reference 
 
-domain: "domain" EQUALS domain_expression?
+deviation_unit: DEVIATION_UNIT "=" unit_reference
 
 unit_reference: NAME
-unit: "unit" EQUALS unit_reference
-deviation_unit: "deviation_unit" EQUALS unit_reference
 
-logged: "logged" EQUALS (TRUE | FALSE)
+logged: LOGGED "=" boolean
 
-intertemporal: "intertemporal" EQUALS (TRUE | FALSE)
+intertemporal: INTERTEMPORAL "=" boolean
 
-SET_OPERATOR: PLUS | MINUS
+set_operator: PLUS | MINUS
 
 // Dimension member expressions
-dimension_expression: dimension_term (SET_OPERATOR dimension_term)*
+dimension_expression: dimension_term (set_operator dimension_term)*
 
 // A dimension_term is either a bracketed list of member names or 
 // a reference to a previously-declared dimension or category using its NAME.
 dimension_term: member_list
-        | NAME -> dimension_reference
+        | dimension_reference
 
-// Domain expressions
-domain_expression: domain_term (SET_OPERATOR domain_term)*
-domain_term: LEFT_ROUND_BRACKET domain_list tuple_conditions? RIGHT_ROUND_BRACKET -> domain_function
-        | NAME -> domain_reference
+dimension_reference: NAME
 
-tuple_condition: TUPLE_POSITION (EQUALS|NOT_EQUALS) TUPLE_POSITION
+// Domains
+domain_expression: "(" domain_term (set_operator domain_term)* ")"
+
+domain_term: domain_list [ tuple_conditions ]
+
+// A domain list is a singleton domain reference or 
+// a list of one or more dimension references or 
+// a list of one or more member references.
+domain_list: name_list | member_list 
+
 tuple_conditions: CONDITIONAL tuple_condition ("," tuple_condition)*
 
+tuple_condition: TUPLE_POSITION (EQUALS|NOT_EQUALS) TUPLE_POSITION
+
 // ---------------------------------------------------------
-// Equation Expression Grammar
+// Equation Expression Grammar (LALR-friendly)
 // ---------------------------------------------------------
 
 // Top-level equation: LHS = RHS
 equation_expression: equality_expression
 
-lhs_variable_reference: NAME
-rhs_variable_reference: NAME
+equality_expression: lhs_wrapped_variable EQUALS expression
 
-equality_expression: lhs_variable_reference EQUALS sum_expression
+lhs_wrapped_variable: lhs_variable_reference
+                     | lhs_expectation
+                     | lhs_lead 
 
-// Addition and subtraction
-sum_expression: product_expression
-        | sum_expression PLUS product_expression
-        | sum_expression MINUS product_expression
+lhs_variable_reference: NAME [domain_expression]
 
-// Multiplication and division
-product_expression: power_expression
-            | product_expression "*" power_expression
-            | product_expression "/" power_expression
+rhs_variable_reference: NAME ["(" rhs_variable_conditional ("," rhs_variable_conditional)* ")" ]
+?rhs_variable_conditional: rhs_domain_restriction | rhs_dimension_matches | rhs_aggregation_matches
+rhs_domain_restriction: "dom" "=" domain_expression
+rhs_dimension_matches: "dim" "=" tuple_position_list
+rhs_aggregation_matches: "agg" "=" tuple_position_list
+
+tuple_position_list: dimension_reference ":" TUPLE_POSITION ("," dimension_reference ":" TUPLE_POSITION)*
+
+// Root of arithmetic expression
+?expression: sum_expression
+
+// Addition and subtraction (left associative)
+?sum_expression: product_expression ((PLUS | MINUS) product_expression)*
+
+// Multiplication and division (left associative)
+?product_expression: power_expression ((MULTIPLY | DIVIDE) power_expression)*
 
 // Exponentiation (right associative)
-power_expression: unary_expression
-          | unary_expression "^" power_expression
-          | unary_expression "**" power_expression
+?power_expression: unary_expression
+                | unary_expression "^" power_expression
 
 // Unary operators
-unary_expression: atom
-          | PLUS unary_expression
-          | MINUS unary_expression
+?unary_expression: atom
+                | PLUS unary_expression
+                | MINUS unary_expression
 
 // ---------------------------------------------------------
 // Atomic expressions: constants, names, functions, brackets
 // ---------------------------------------------------------
-atom: NUMBER
+?atom: NUMBER
     | rhs_variable_reference
     | function
-    | expectation
-    | sum
+    | rhs_expectation
+    | summation
     | product
-    | LEFT_ROUND_BRACKET equation_expression RIGHT_ROUND_BRACKET
+    | LEFT_ROUND_BRACKET sum_expression RIGHT_ROUND_BRACKET
 
 // ---------------------------------------------------------
 // Function calls
 // ---------------------------------------------------------
-
 FUNCTION_NAME: "log" | "exp" | "lead" | "lag"
-function: FUNCTION_NAME LEFT_ROUND_BRACKET equation_expression RIGHT_ROUND_BRACKET
 
-// Expectations E(expr) - used to identify expectations in period t of values in future periods.
-expectation: "E" LEFT_ROUND_BRACKET equation_expression RIGHT_ROUND_BRACKET
+function: FUNCTION_NAME "(" sum_expression ")"
+
+lhs_lead: "lead" "(" lhs_wrapped_variable RIGHT_ROUND_BRACKET ")"
 
 // ---------------------------------------------------------
-// Summation and Product across domain members
-// 
-// sum(dimension, tuple_position, expr) 
-// prod(dimension, tuple_position, expr)
+// Expectation operator
 // ---------------------------------------------------------
-dimension_reference: NAME
 
-sum: "sum" LEFT_ROUND_BRACKET dimension_reference "," TUPLE_POSITION "," equation_expression RIGHT_ROUND_BRACKET
+rhs_expectation: "E" "(" rhs_variable_reference ")"
+lhs_expectation: "E" "(" lhs_wrapped_variable ")"
 
-product: "prod" LEFT_ROUND_BRACKET dimension_reference "," TUPLE_POSITION "," equation_expression RIGHT_ROUND_BRACKET
+// ---------------------------------------------------------
+// Summation and Product across members at a specified
+// tuple position within a domain.
+// ---------------------------------------------------------
+
+summation: SUM "(" dimension_reference "|" sum_expression ")"
+product: PROD "(" dimension_reference "|" sum_expression ")"
 ```
